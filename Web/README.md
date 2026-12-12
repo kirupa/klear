@@ -1014,6 +1014,9 @@ node Web/tools/build-static.mjs                 # writes Web/dist/
 npx vercel deploy --prod                        # from the repository root
 ```
 
+Both the build and the tests require **Node 20 or newer**.
+
+
 | ID | Requirement |
 | --- | --- |
 | WS-15 | `vercel.json` at the repository root is the whole configuration: the build command, `Web/dist` as the output, the `api.php` rewrite to `https://www.kirupa.com/humanish/api.php`, and a `noindex` header, because a workspace of drafts is not something to put in search results. |
