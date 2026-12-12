@@ -1,4 +1,5 @@
 // Builds the static front end that Vercel serves at https://klear.kirupa.com/.
+// This script requires Node 18+ because it uses fs.cpSync.
 //
 //     node Web/tools/build-static.mjs            writes Web/dist/
 //
