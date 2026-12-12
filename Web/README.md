@@ -1,14 +1,14 @@
-# Humanish for the Web — Product Requirements Document
+# Klear for the Web — Product Requirements Document
 
-The browser build of [Humanish](../macOS/README.md), published at
-<https://www.kirupa.com/humanish/>. Same clean writing space and AI-assisted
+The browser build of [Klear](../macOS/README.md), published at
+<https://klear.kirupa.com/>. Same clean writing space and AI-assisted
 review, same Markdown semantics, same keyboard shortcuts, same themes — served
 by PHP with nothing installed on the host but PHP itself.
 
 **Status:** Living document, kept in step with the macOS PRD.
 **Requires:** PHP 8.1 or newer, and a browser released in the last two years.
 **Dependencies:** none. No Composer, no npm, no bundler, no build step.
-**Repository:** <https://github.com/kirupa/humanish>
+**Repository:** <https://github.com/kirupa/klear>
 
 > **Maintenance rule:** every change that adds, removes, or alters a
 > user-visible capability must update the matching requirement here, add a line
@@ -44,7 +44,7 @@ by PHP with nothing installed on the host but PHP itself.
 
 ## 1. Product summary
 
-Humanish for the Web is a clean single-page space to write documents that AI
+Klear for the Web is a clean single-page space to write documents that AI
 helps review, backed by files stored on a server. As on macOS, **the Markdown
 source is always the canonical document**. The rendered view is an editable
 projection of that source: edits made visually are translated back into source
@@ -917,8 +917,8 @@ Web/
 ### Local preview
 
 ```bash
-git clone https://github.com/kirupa/humanish.git
-cd humanish
+git clone https://github.com/kirupa/klear.git
+cd klear
 Web/serve.sh
 ```
 
@@ -1001,6 +1001,27 @@ repository. Run it with `--dry-run` first to see exactly what would be sent.
 | WS-13 | `fonts/` and `hands.css` stay *outside* the versioned asset tree. A stylesheet moved into `v/<hash>/css/` resolves its `url()` from three folders deep rather than one, so a font path that is right in the repository is a 404 on the deployed build — and only there. It also keeps 1.4MB of typefaces out of every deploy that changes a line of JavaScript; the versioned directory exists for the module graph, and a font has no imports to break. |
 | WS-8 | Whether or not there is a password, the deployment still contains itself: the classes, the starter documents, and every document live above the document root, `.htaccess` refuses `.md` files and directory listings under the served folder, and the workspace boundary ([§5](#5-the-workspace)) is enforced on every request. An open install can be edited by anyone; it still cannot be read *around*. |
 
+#### On Vercel, at klear.kirupa.com
+
+<https://klear.kirupa.com/> is served by Vercel, which runs no PHP. So the two
+halves of the app sit on two hosts: Vercel serves the page and its assets, and
+every `api.php` request is proxied to the PHP install above, which keeps the
+documents. Nothing in `app/` knows which host answered, because the client
+already calls a relative `api.php`.
+
+```bash
+node Web/tools/build-static.mjs                 # writes Web/dist/
+npx vercel deploy --prod                        # from the repository root
+```
+
+| ID | Requirement |
+| --- | --- |
+| WS-15 | `vercel.json` at the repository root is the whole configuration: the build command, `Web/dist` as the output, the `api.php` rewrite to `https://www.kirupa.com/humanish/api.php`, and a `noindex` header, because a workspace of drafts is not something to put in search results. |
+| WS-16 | `index.php` stays the one source for the page. `build-static.mjs` renders it to `index.html` by replacing each PHP expression with what it prints when there is no startup error and no versioned asset tree, and **fails on any PHP it does not recognise**, so a new expression in `index.php` stops the build rather than shipping as text. |
+| WS-17 | Only `app/`, `css/`, `fonts/`, `hands.css` and `icon.svg` are copied, as with WS-3: `tests/` and the PHP never reach Vercel. Vercel revalidates every file on each request (`max-age=0, must-revalidate`) and replaces the whole set per deploy, so the `v/<hash>/` tree of WS-9 is not needed there; `hands.css` still carries a content hash. |
+| WS-18 | The PHP install is still the backend, so a change to `api.php` or `src/` is deployed with `deploy.sh` *before* the front end that depends on it goes to Vercel. The proxy changes nobody's access: [WS-6](#on-shared-hosting-where-you-cannot-move-the-document-root) applies at both addresses. |
+| WS-19 | When the cloud is switched back on ([§11b](#11b-cloud-storage-and-accounts)), `klear.kirupa.com` has to be added to Firebase Authentication's authorised domains, or sign-in fails with `auth/unauthorized-domain`. |
+
 ### Tests
 
 | Command | Covers |
@@ -1047,6 +1068,7 @@ repository. Run it with `--dry-run` first to see exactly what would be sent.
 
 | Change | What shipped |
 | --- | --- |
+| Klear | The editor is now called **Klear**, and the browser build is published on Vercel at <https://klear.kirupa.com/>. Vercel serves the page and its assets, built from `index.php` by `Web/tools/build-static.mjs`, and proxies `api.php` to the existing PHP install, so documents, critiques and settings are unchanged. The repository is now <https://github.com/kirupa/klear>. See [WS-15 to WS-19](#on-vercel-at-klearkirupacom). |
 | Humanish | The editor is now called **Humanish**, and the published build lives at <https://www.kirupa.com/humanish/> (`public_html/humanish`), with <https://www.kirupa.com/markdown/> redirecting cleanly via HTTP 301. |
 | Joining a line leaves its markers hidden | Pressing ⌫ on the blank line between a block quote and the paragraph under it wrote `## ` into the quote, as text: the blank line was an empty heading, and the edit removed only the line break in front of its hidden marker. Reported on the Mac; this build mapped edits the same way and had the same fault, and cutting a whole heading line left its `## ` on the line below here too. Removing a line break now takes the heading or quote marker of the line it joins, and deleting whole lines takes their own, by a port of the Mac's rule that a new contract fixture holds the two to ([WE-18](#82-the-rendered-view)). The surface now places an edit at the caret whichever way it reads one, as it already did when reading the whole surface, because a diff alone cannot tell ⌫ on a blank line from ⌫ at the start of the line below, and only the caret says which line the writer meant. 18 new tests; 508 pass in Node and 523 in the browser. |
 | A score that means what it says, here too | This build's critique score is ported from the Mac's, and the Mac's rule changed after the port ([I-274 to I-276](../macOS/README.md#10a-ai-assisted-critique)). So this build was still scoring by the rule the Mac had dropped, and dismissing every note printed **100 · Ready**. Now only **Done** clears a note. A dismissed note still counts, and so does each problem the summary lists, at the weight of a low note ([WA-6](#11c-ai-assisted-critique)). A hundred reached by marking notes Done, or over a draft changed since, reads **Looks ready**, and a **Critique again** button under the score offers the run that would confirm it ([WA-35](#11c-ai-assisted-critique)). The line under the score says why the number is what it is ([WA-36](#11c-ai-assisted-critique)). A fresh critique reopens a Done note it raises again ([WA-37](#11c-ai-assisted-critique)), and Done's tooltip now says *The next critique checks it.* instead of promising the note will not be raised again. The prompt asks for *up to* three problems, not two or three, and for none when nothing holds the draft back. With none listed, the overall read stands alone instead of sitting under WHAT DOESN'T WORK ([WA-38](#11c-ai-assisted-critique)). Running it in a browser found that an edit which made a critique stale without moving a mark did not redraw the rail, so a clean critique's *Ready* outlived the draft it described ([WA-9](#11c-ai-assisted-critique)). [WA-39](#deliberate-differences-from-the-mac) lists what else the Mac's critique has gained that this one has not. 9 new tests; putting back the old rule and the old carry-over turns 3 of them red. All 496 tests in `node Web/tests/run.mjs` and all 505 on the browser page pass. 1 new PHP test; all 95 pass. |

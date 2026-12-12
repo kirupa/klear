@@ -1,7 +1,7 @@
-# Humanish
+# Klear
 
 A clean space to write documents that AI helps review, built for the Mac, for
-iPhone and iPad, and for the browser (<https://www.kirupa.com/humanish/>).
+iPhone and iPad, and for the browser (<https://klear.kirupa.com/>).
 
 All three keep Markdown as the canonical document underneath, and edit it the
 *same* way. Rendering is an editable projection of the source, not a

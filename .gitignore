@@ -24,3 +24,7 @@ xcuserdata/
 # The Firebase SDK, fetched from the CDN so the emulator checks can import it
 # from node. Re-fetched on demand and keyed by the pinned version.
 /Web/firebase/.sdk-cache/
+
+# The static front end Vercel serves, rebuilt by Web/tools/build-static.mjs.
+/Web/dist/
+.vercel/
