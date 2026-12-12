@@ -1,4 +1,4 @@
-# Klear
+# Klear 📝
 
 A clean space to write documents that AI helps review, built for the Mac, for
 iPhone and iPad, and for the browser (<https://klear.kirupa.com/>).
