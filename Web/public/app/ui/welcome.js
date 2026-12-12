@@ -28,7 +28,7 @@ const SHOW_AT_LAUNCH_KEY = 'markdown-editor.showWelcomeAtLaunch';
 // Resolved against the page rather than this module, which is what `index.php`
 // does for the same file — `app/` is served from a content-hashed directory
 // and the icon is not.
-const MARK = '<img src="icon.svg" class="me-welcome__mark" alt="">';
+const MARK = '<svg viewBox="0 0 16 16" aria-hidden="true" class="me-welcome__mark"><path fill="currentColor" d="M2 1 C2 7 9 7 9 1 Z M9 1 C9 7 16 7 16 1 Z M8 1 L8 15"/></svg>';
 
 const DOC_ICON =
   '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.4 1.8h6L13 5.4v8.8H3.4z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M9.2 1.9v3.6h3.6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>';
