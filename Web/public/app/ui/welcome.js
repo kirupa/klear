@@ -234,7 +234,7 @@ export class WelcomeScreen {
 
     const title = document.createElement('h1');
     title.className = 'me-welcome__title';
-    title.textContent = 'Humanish';
+    title.textContent = 'Klear';
 
     const actions = document.createElement('div');
     actions.className = 'me-welcome__actions';

@@ -156,7 +156,7 @@ printf '<?php return %s;\n' "'v/$asset_version'" > "$stage/public/asset-base.php
   if [[ -n "$htpasswd" ]]; then
     echo
     echo "AuthType Basic"
-    echo "AuthName \"Humanish\""
+    echo "AuthName \"Klear\""
     echo "AuthUserFile $htpasswd"
     echo "Require valid-user"
   fi
