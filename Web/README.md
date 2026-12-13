@@ -1038,6 +1038,7 @@ Both the build and the tests require **Node 20 or newer**.
 | `Web/firebase/run-cloud-checks.sh` | The real cloud store against a real Firestore, and against the in-memory double the suite runs on ([WY-19](#tests)). Same requirements. |
 | `node Web/tools/check-firebase-sdk.mjs` | Every symbol the app imports from the pinned Firebase build is actually exported by it. Needs the network, so it is not part of the suite; run it after changing `FIREBASE_VERSION`. |
 
+VERCEL_DEPLOYMENT_URLS='{"klear":"klear.kirupa.com"}' npm run smoke -w Web runs the smoke test against a deployment, and Vercel CI runs it automatically against each commit's deployment.
 | ID | Requirement |
 | --- | --- |
 | WY-1 | The client suites are the source of truth for the ported core and run in the browser, so the environment under test is the one that ships. |
