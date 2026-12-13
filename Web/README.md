@@ -1037,6 +1037,7 @@ Both the build and the tests require **Node 20 or newer**.
 | `Web/firebase/run-rules-checks.sh` | The security rules, evaluated by Firebase's own engine in the emulators ([WY-17](#tests)). Needs a JDK and the Firebase CLI, so it is not part of the suite. |
 | `Web/firebase/run-cloud-checks.sh` | The real cloud store against a real Firestore, and against the in-memory double the suite runs on ([WY-19](#tests)). Same requirements. |
 | `node Web/tools/check-firebase-sdk.mjs` | Every symbol the app imports from the pinned Firebase build is actually exported by it. Needs the network, so it is not part of the suite; run it after changing `FIREBASE_VERSION`. |
+| `VERCEL_DEPLOYMENT_URLS='{"klear":"klear.kirupa.com"}' npm run smoke -w Web` | The smoke test against a deployment. Vercel CI runs it against each commit's own deployment. |
 
 | ID | Requirement |
 | --- | --- |
