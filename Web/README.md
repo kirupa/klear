@@ -1011,7 +1011,7 @@ already calls a relative `api.php`.
 
 ```bash
 node Web/tools/build-static.mjs                 # writes Web/dist/
-npx vercel deploy --prod                        # from the repository root
+npx vercel deploy --prod                        # from the repository root (the project's root directory is Web)
 ```
 
 Both the build and the tests require **Node 20 or newer**.
@@ -1019,10 +1019,11 @@ Both the build and the tests require **Node 20 or newer**.
 
 | ID | Requirement |
 | --- | --- |
-| WS-15 | `vercel.json` at the repository root is the whole configuration: the build command, `Web/dist` as the output, the `api.php` rewrite to `https://www.kirupa.com/humanish/api.php`, and a `noindex` header, because a workspace of drafts is not something to put in search results. |
+| WS-15 | The Vercel project's root directory is `Web`, and `Web/vercel.json` is the whole configuration: the build command, `dist` as the output, the `api.php` rewrite to `https://www.kirupa.com/humanish/api.php`, and a `noindex` header, because a workspace of drafts is not something to put in search results. |
 | WS-16 | `index.php` stays the one source for the page. `build-static.mjs` renders it to `index.html` by replacing each PHP expression with what it prints when there is no startup error and no versioned asset tree, and **fails on any PHP it does not recognise**, so a new expression in `index.php` stops the build rather than shipping as text. |
 | WS-17 | Only `app/`, `css/`, `fonts/`, `hands.css` and `icon.svg` are copied, as with WS-3: `tests/` and the PHP never reach Vercel. Vercel revalidates every file on each request (`max-age=0, must-revalidate`) and replaces the whole set per deploy, so the `v/<hash>/` tree of WS-9 is not needed there; `hands.css` still carries a content hash. |
 | WS-18 | The PHP install is still the backend, so a change to `api.php` or `src/` is deployed with `deploy.sh` *before* the front end that depends on it goes to Vercel. The proxy changes nobody's access: [WS-6](#on-shared-hosting-where-you-cannot-move-the-document-root) applies at both addresses. |
+| WS-20 | Vercel CI runs three Turborepo tasks (`turbo.json`, `Web/package.json`) on every push: `test`, `build:static`, and `smoke`, which waits for the commit's own deployment and checks the page, its scripts, and `/version.json`. A Deployment Check holds each production deployment until Vercel CI passes, so a failing commit never replaces the live site. Each build writes `version.json` with the commit it was built from. |
 | WS-19 | When the cloud is switched back on ([§11b](#11b-cloud-storage-and-accounts)), `klear.kirupa.com` has to be added to Firebase Authentication's authorised domains, or sign-in fails with `auth/unauthorized-domain`. |
 
 ### Tests
