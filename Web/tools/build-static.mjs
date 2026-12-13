@@ -90,4 +90,10 @@ for (const id of ['app', 'richSurface', 'welcome', 'alertLayer']) {
 }
 
 writeFileSync(join(output, 'index.html'), page);
+// Which commit this build is, so anyone can ask a deployment what it serves
+// (Wren checks it to know a change is live, and the smoke test checks it too).
+writeFileSync(
+  join(output, 'version.json'),
+  `${JSON.stringify({ commit: process.env.VERCEL_GIT_COMMIT_SHA || null, version }, null, 2)}\n`,
+);
 console.log(`Wrote ${relative(process.cwd(), output) || output} (${filesUnder(output).length} files, v=${version}).`);

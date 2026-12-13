@@ -1,0 +1,45 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "tasks": {
+    "test": {
+      "inputs": [
+        "public/**",
+        "tests/**"
+      ],
+      "tags": [
+        "ci"
+      ]
+    },
+    "build:static": {
+      "inputs": [
+        "public/**",
+        "tools/build-static.mjs"
+      ],
+      "outputs": [
+        "dist/**"
+      ],
+      "tags": [
+        "ci"
+      ]
+    },
+    "smoke": {
+      "dependsOn": [
+        "klear#deployment"
+      ],
+      "inputs": [
+        "tools/smoke.mjs"
+      ],
+      "cache": false,
+      "tags": [
+        "ci",
+        "ci:oidc:deployments"
+      ],
+      "passThroughEnv": [
+        "VERCEL_DEPLOYMENT_URLS",
+        "VERCEL_DEPLOYMENT_TARGETS",
+        "VERCEL_GIT_COMMIT_SHA",
+        "SSL_CERT_FILE"
+      ]
+    }
+  }
+}
