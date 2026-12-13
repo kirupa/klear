@@ -20,6 +20,8 @@ resolving.
 | AI critique | yes, key in the Keychain | — | yes, bring your own key |
 | Requirements | macOS 13+, Swift toolchain | iOS 17+, Xcode | PHP 8.1+ |
 
+Vercel CI runs the web tests, static build, and a smoke test on every push; a Deployment Check holds production until Vercel CI passes. See [Web/README.md](Web/README.md) for details.
+
 ## What it does
 
 - **Three editing modes** — rendered, side by side, or raw Markdown — with the
