@@ -1,0 +1,10 @@
+{
+  "name": "klear",
+  "private": true,
+  "description": "Klear for the Web, the static front end Vercel serves at klear.kirupa.com.",
+  "scripts": {
+    "test": "node tests/run.mjs",
+    "build:static": "node tools/build-static.mjs",
+    "smoke": "sh -c 'if [ -n \"${SSL_CERT_FILE:-}\" ]; then export NODE_EXTRA_CA_CERTS=\"$SSL_CERT_FILE\"; fi; exec node tools/smoke.mjs'"
+  }
+}

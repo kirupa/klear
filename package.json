@@ -1,0 +1,10 @@
+{
+  "name": "klear-repo",
+  "private": true,
+  "description": "Workspace root, so Vercel CI can run Klear's web tasks (see turbo.json and Web/package.json).",
+  "packageManager": "npm@11.12.1",
+  "workspaces": ["Web"],
+  "devDependencies": {
+    "turbo": "^2.11.14"
+  }
+}

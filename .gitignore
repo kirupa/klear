@@ -28,3 +28,7 @@ xcuserdata/
 # The static front end Vercel serves, rebuilt by Web/tools/build-static.mjs.
 /Web/dist/
 .vercel/
+
+# Turborepo, used by Vercel CI.
+node_modules/
+.turbo/
