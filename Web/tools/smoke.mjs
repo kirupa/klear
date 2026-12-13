@@ -29,7 +29,6 @@ await check('/', (html) => {
 });
 await check('/app/main.js', (js) => (js.includes('import') ? '' : 'main.js has no imports'));
 await check('/app/ui/welcome.js', (js) => (js.includes('MARK') ? '' : 'welcome.js has no MARK'));
-await check('/gate-test-missing.txt', () => ''); // TEMPORARY: proves the Deployment Check holds production
 await check('/version.json', (text) => {
   const { commit } = JSON.parse(text);
   const expected = process.env.VERCEL_GIT_COMMIT_SHA;
