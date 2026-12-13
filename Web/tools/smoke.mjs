@@ -25,6 +25,7 @@ await check('/', (html) => {
   for (const id of ['app', 'richSurface', 'welcome', 'alertLayer']) {
     if (!html.includes(`id="${id}"`)) return `the page is missing #${id}`;
   }
+  if (!html.includes('<title>Klear</title>')) return 'the page title is not Klear';
   return html.includes('<?') ? 'the page still contains PHP' : '';
 });
 await check('/app/main.js', (js) => (js.includes('import') ? '' : 'main.js has no imports'));
