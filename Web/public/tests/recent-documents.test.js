@@ -59,6 +59,10 @@ suite('Recent documents catalog', () => {
     expect(isMarkdownPath('a.Markdown'));
     expect(!isMarkdownPath('a.mdx'));
     expect(!isMarkdownPath('markdown'));
+    expect(!isMarkdownPath('.md'));
+    expect(!isMarkdownPath('.markdown'));
+    expect(isMarkdownPath('notes.md'));
+    expect(isMarkdownPath('a.markdown'));
   });
 
   test('Entries split the name from the containing folder', () => {

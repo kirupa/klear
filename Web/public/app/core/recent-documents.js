@@ -19,7 +19,12 @@ const MARKDOWN_EXTENSIONS = ['md', 'markdown'];
 
 export function isMarkdownPath(path) {
   const match = /\.([^./\\]+)$/.exec(path ?? '');
-  return match !== null && MARKDOWN_EXTENSIONS.includes(match[1].toLowerCase());
+  return (
+    match !== null &&
+    MARKDOWN_EXTENSIONS.includes(match[1].toLowerCase()) &&
+    match.index > 0 &&
+    path[match.index - 1] !== '/' && path[match.index - 1] !== '\\'
+  );
 }
 
 /**
