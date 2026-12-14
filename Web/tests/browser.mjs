@@ -95,7 +95,16 @@ async function run(name, viewport, body) {
   }
 }
 
-const only = process.argv.slice(2).map((path) => resolve(path));
+// A scenario named on the command line can be a path or just its name.
+const only = process.argv.slice(2).map((arg) => {
+  const candidates = [resolve(arg), join(scenarios, basename(arg)), join(scenarios, `${basename(arg).replace(/\.browser\.mjs$/, '')}.browser.mjs`)];
+  const found = candidates.find((path) => existsSync(path));
+  if (!found) {
+    console.error(red(`No such scenario: ${arg}. Scenarios live in ${scenarios}.`));
+    process.exit(2);
+  }
+  return found;
+});
 
 if (!only.length) {
   console.log(dim('\nThe /tests/ page, with the DOM suites'));
