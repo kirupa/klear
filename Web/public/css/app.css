@@ -186,6 +186,7 @@ body {
   padding: 5px;
   margin: 0;
   list-style: none;
+  overflow-y: auto;
   z-index: 40;
   background: var(--me-page-background);
   border: 1px solid var(--me-separator);
