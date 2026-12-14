@@ -191,7 +191,19 @@ body {
   border: 1px solid var(--me-separator);
   border-radius: 8px;
   box-shadow: 0 10px 30px rgb(0 0 0 / 0.22);
+  max-height: calc(100vh - 200px);
+  overflow-y: auto;
 }
+\    /* When the viewport is very short, flip the menu to the bottom of
+       the viewport so that all items are reachable via scrolling. */
+    @media (max-height: 480px) {
+      .me-menu__list {
+        top: auto;
+        bottom: 0;
+        max-height: calc(100vh - 50px);
+      }
+    }
+
 
 .me-menu__list[hidden] { display: none; }
 
