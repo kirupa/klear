@@ -12,15 +12,29 @@ What you are seeing is a live version of Wren that works on the codebase for [Kl
 
 ## What Problems Does It Solve?
 
-The first problem is that there is no **control plane**. Agent work arrives from a bunch of places, like GitHub issues, Linear tickets, a chat, or an error alert. There is no one place to set the rules, see which agent did what and what it cost, or step in when something goes wrong.
+Wren solves three problems:
+
+**Centralized Control Plane**
+
+The first problem is that there is no control plane. Agent work arrives from a bunch of places, like GitHub issues, Linear tickets, a chat, or an error alert. There is no one place to set the rules, see which agent did what and what it cost, or step in when something goes wrong:
+
+<img src="images/wren-live-issue32.png" alt="Wren's Live view for kirupa/klear issue #32, Provide an alternate background called Paper that is a more muted form of the Light theme, opened by kirupa 7h 36m ago and picked up 8s after it was opened. A green banner says Fixed and live in 5h 10m. Below it: 5h 10m since the issue was opened, 5 agents have taken a turn, and 632.5k tokens in 34 model calls. A row of avatars joined by a line shows every stage, including GitHub, the context engine, the Triager, Scout, Reviewer, Implementer, and a You stage for my decision, then the deploy and the reindex. The first stage cards read Issue opened, Context engine briefs the agents (1s), Triager classifies it as a feature, low priority, clear (8s), Scout plans the change (7s), and Reviewer weighs the risk (6s), all Done." width="650" height="717">
 
 A global control plane is the first thing Wren provides. It works on jobs rather than on GitHub issues, so it does not matter where a request came from. Today, jobs come from GitHub issues and from Wren's chat, and Linear or another tracker would plug in as one more source. Each job runs as a Vercel Workflow, each step is recorded with the model it used and its tokens, and the Live view shows a job from issue to production, with my decisions right there in it.
 
-The second problem is **missing context**. Our agents only see the code, so they search a lot, burn through tokens, and hand back changes that are only partly done. Wren's **context engine** is an agent-optimized version of everything a change depends on, like source and history from GitHub, the design system, specs, emails, and tickets.
+**Handling Missing Context**
+
+The second problem is missing context. Our agents only see the code, so they search a lot, burn through tokens, and hand back changes that are only partly done. Wren's context engine is an agent-optimized version of everything a change depends on, like source and history from GitHub, the design system, specs, emails, and tickets.
 
 The engine is re-indexed whenever a commit lands. Before an agent's first model call, it gets an edit map (the exact files and lines it needs to change). Today the engine holds Klear's source and its design rules, and other sources plug into the same index.
 
-The third problem is that there's no clear rule for a **safe change**. In Wren, every part of that rule is a setting. I pick the most lines and files, the highest risk the Reviewer may give, whether UI changes may ship or always wait for me, and which paths always need me. I also pick whether the Reviewer's approval, the tests, Vercel CI, and a bug's reproduction are required.
+**Specifying Rules for a Safe Change**
+
+The third problem is that there's no clear rule for a safe change. In Wren, every part of that rule is a setting.
+
+<img src="images/wren-ship-rules.png" alt="Wren's Ship rules card for kirupa/klear, marked defaults: a change ships to production on its own only when it meets every rule below, and anything else becomes a pull request that waits for you. Let small changes ship on their own is checked. Most changed lines, 80. Most files, 4. Reviewer's risk rating, low risk only. Changes that affect the UI, can ship on their own. Checked: the Reviewer has to approve it, the repo's tests and build have to pass, Vercel CI has to pass on a branch before main moves, and a bug fix needs a test that failed before it and passes after it, unchanged. What counts as UI lists Web/public/css/, Web/public/app/ui/, Web/public/index.php, *.css, *.svg, and *.html. Paths that always need me lists vercel.json, Web/vercel.json, turbo.json, Web/turbo.json, package.json, Web/package.json, package-lock.json, and more. Under Starting a fix on its own, start a fix after triage when the issue is clear, small, and the Reviewer recommends it is checked." width="650" height="652">
+
+I pick the most lines and files, the highest risk the Reviewer may give, whether UI changes may ship or always wait for me, and which paths always need me. I also pick whether the Reviewer's approval, the tests, Vercel CI, and a bug's reproduction are required.
 
 Klear's defaults are strict: low risk only, at most 80 lines in 4 files, no protected files, and all of the requirements turned on. This means that a bug fix also needs a test that failed before the fix and passes once the fix is in, unchanged.
 
