@@ -86,6 +86,10 @@ Our go-to-market starts with friction-free onboarding, which means getting someo
 3. AI suggests smart defaults for the auto-deployment gates, based on that analysis. A project full of one-line fixes might start with small changes shipping on their own, while a project with a lot of risky work starts with every change waiting for review. They can adjust any gate before anything ships.
 4. From then on, the issues that don't need a person get fixed and shipped automatically, and everything else waits for them with the evidence they need to decide.
 
+Here is what that first run could look like, starting from one big button:
+
+<img src="images/wren-onboarding.png" alt="A big dark button with a plug icon on a white circle says Set up my software factory, with Connect GitHub or Linear to start underneath. Arrows lead down through four cards. First, all of your issues in one view: 42 open issues from GitHub or Linear, pulled into Vercel. Second, a first analysis of every open issue: 18 small fixes, 11 that need more detail, 9 features, and 4 risky changes. Third, smart defaults for the ship gates: small, low-risk fixes ship by themselves, and risky ones wait. Last, in blue with a sleeping face, sleep soundly: the fixes that don't need you ship overnight." width="650" height="646">
+
 Each step is there to build confidence in the system. When someone watches our agents handle their own issues the way they would have, and sees the gates they picked hold back the risky changes, they start to trust it. That trust is what lets them sleep soundly at night while the issues that don't require them get solved.
 
 ## Friction Log
