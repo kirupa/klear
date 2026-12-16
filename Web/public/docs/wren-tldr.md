@@ -38,7 +38,13 @@ When a job needs me, my decision sits right there in the Live view too, and what
 
 **Handling Missing Context**
 
-Wren's context engine is an agent-optimized version of everything a change depends on, like source and history from GitHub, the design system, specs, emails, and tickets. The engine is re-indexed whenever a commit lands. Before an agent's first model call, it gets an edit map (the exact files and lines it needs to change), so it can go straight to the work. Today the engine holds Klear's source and its design rules, and other sources plug into the same index.
+Wren's context engine is an agent-optimized version of everything a change depends on, like source and history from GitHub, the design system, specs, emails, and tickets.
+
+Wren [builds a SQLite file for each commit](https://github.com/kirupa/wren/blob/d435a6b4f26b30bf7a14f868f6378efba54c1df6/lib/engine/build.ts#L59-L143) and [stores it](https://github.com/kirupa/wren/blob/d435a6b4f26b30bf7a14f868f6378efba54c1df6/lib/engine/store.ts#L24-L38) in [Vercel Blob](https://vercel.com/docs/vercel-blob). Let's look at what is inside:
+
+<img src="https://www.kirupa.com/ai_fundamentals/images/wren_overview_engine.png?v=ec130f7d45be" alt="Top to bottom. Klear's main branch is rebuilt into a new index whenever a commit lands. The index is one SQLite file per commit, kept in Blob, with six tables (files, fts, symbols, refs, chunks, and meta) and 60-line chunks for ranked search: 421 source files, 1,946 chunks, and 17MB, built in about 2 seconds. Beside the source files sits added context, the ROFL Design System condensed into six sections: color and themes, accessibility, motion, type and spacing, component states, and UI copy. On top of the index sit eight read-only tools (search_code, ranked_search, find_symbol, outline, read_file, list_dir, follow_references, and who_references) and an edit map, the briefing, with files, exact lines, tests, and design rules. The six agents start from the edit map and ask the tools for anything it misses." width="650" height="846">
+
+The engine is re-indexed whenever a commit lands. Before an agent's first model call, it gets an edit map (the exact files and lines it needs to change), so it can go straight to the work. Today the engine holds Klear's source and its design rules, and other sources plug into the same index.
 
 **Specifying Rules for a Safe Change**
 
