@@ -28,7 +28,7 @@ Wren is for a solo builder or a small team with a live product and a steady tric
 
 Wren takes on each of those three gaps:
 
-**Centralized Control Plane**
+### Centralized Control Plane
 
 Wren puts all of the factory's work in one place. It works on jobs rather than on GitHub issues, so a request can come from a GitHub issue or Wren's chat today, and from Linear or another tracker later. Each job runs as a Vercel Workflow. The Live view follows a job from the issue all the way to production, and it shows which agent took each turn, the model it used, and the tokens it spent. Here is the record for [issue #13](https://github.com/kirupa/klear/issues/13), which asked for one line in a README, condensed:
 
@@ -36,7 +36,7 @@ Wren puts all of the factory's work in one place. It works on jobs rather than o
 
 When a job needs me, I can approve, revise, or reject it right in the Live view, and Wren posts my decision back to the GitHub issue. Wren picked up [issue #30](https://github.com/kirupa/klear/issues/30) just 8 seconds after I filed it, and the fix was live 1 minute 54 seconds later. That fix used 45,500 tokens over 11 model calls.
 
-**Handling Missing Context**
+### Handling Missing Context
 
 Wren's context engine is an agent-optimized version of everything a change depends on, like source and history from GitHub, the design system, specs, emails, and tickets:
 
@@ -53,7 +53,7 @@ The context engine cut the Implementer's tokens by **42%**. Across ten changes t
 
 The engine roughly breaks even on the smallest changes. It also made the work cheaper without making first attempts better, since the Reviewer approved 13 of 40 runs without it and 11 of 40 with it. Both sides of every comparison used the same Implementer and the same models, so the chart measures the context engine itself.
 
-**Specifying Rules for a Safe Change**
+### Specifying Rules for a Safe Change
 
 In Wren, every part of the rule for a safe change is a setting:
 
@@ -133,7 +133,7 @@ Here are the spots where building Wren on Vercel made me happy, blocked me, or s
 - ⚠️ eve wouldn't bundle Wren's Workflow code, so the chat's tools [call Wren's API](https://github.com/kirupa/wren/blob/d435a6b4f26b30bf7a14f868f6378efba54c1df6/agent/lib/wren.ts) over HTTP instead. While Wren was behind Vercel Authentication, those calls into my own app also needed [Protection Bypass for Automation](https://vercel.com/docs/deployment-protection/methods-to-bypass-deployment-protection/protection-bypass-automation).
 - ⚠️ When my coding agent ran [`vercel env rm`](https://vercel.com/docs/cli/env), the CLI refused to delete the variable until I approved it myself, even with `--yes`. It slowed me down, but I think it's the right default.
 
-**What the Agents Taught Me**
+### What the Agents Taught Me
 
 Some moments changed what I let the agents do on their own, what context they get, and how their work gets checked:
 

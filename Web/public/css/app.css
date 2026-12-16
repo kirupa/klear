@@ -2358,11 +2358,18 @@ body {
 :root[data-me-mode="read"] {
   --me-h1-size: 38px;
   --me-h2-size: 21px;
-  --me-h3-size: 18px;
+  --me-h3-size: 19px;
 }
 
 @media (max-width: 600px) {
   :root[data-me-mode="read"] { --me-h1-size: 32px; }
+}
+
+/* A subheading starts a new group, so it sits further from the paragraph above
+   it than from the one it introduces. */
+:root[data-me-mode="read"] .me-block.me-h3,
+:root[data-me-mode="read"] .me-block.me-h4 {
+  margin-top: calc(18px * var(--me-text-scale));
 }
 
 /* A reader sees paragraph breaks, not the editor's empty lines: the blank
