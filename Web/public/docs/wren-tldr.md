@@ -65,14 +65,6 @@ The engine roughly breaks even on the smallest changes. It also made the work ch
 - Wren refused to ship [a fix](https://github.com/kirupa/klear/pull/28) that passed Vercel CI, because it was 824 lines and it edited the test that proves it.
 - On [issue #20](https://github.com/kirupa/klear/issues/20), the Reproducer's test failed on the bug, and the Reviewer caught a first fix that missed a case.
 
-## What Are Its Limits?
-
-There are a few things Wren can't do yet:
-
-- Wren only builds and tests the web app. Validating non-web builds like Windows, macOS, iOS, and Android would be excellent, and that needs machines and simulators Wren does not have.
-- Pull request history, specs, emails, errors, and analytics aren't in the context engine yet.
-- The gates are only as good as the tests. A wrong detail in an issue ships just as fast as a right one.
-
 ## Why Should Vercel Build This?
 
 Vercel already has most of what a factory like Wren needs. Let's look at how Wren's pieces line up with Vercel's services:
@@ -87,6 +79,7 @@ The challenge is that this requires a certain degree of sophistication from the 
 
 Here are the moments that slowed me down, surprised me, or changed what our agents do:
 
+- Wren only builds and tests the web app. Validating non-web builds like Windows, macOS, iOS, and Android would be excellent, and that needs machines and simulators Wren does not have.
 - Vercel CI expected a monorepo. Klear is a single package, and CI's tasks need a proper Turborepo workspace, so I added [one](https://github.com/kirupa/klear/blob/4c31de117e63f520ae2483399bf6817e0e6ba3eb/turbo.json) and moved our project's root directory.
 - Inside Vercel CI, our smoke test failed with certificate errors. It started passing once it [handed CI's certificate file to Node](https://github.com/kirupa/klear/blob/4c31de117e63f520ae2483399bf6817e0e6ba3eb/Web/package.json#L8) through `NODE_EXTRA_CA_CERTS`.
 - Vercel CI posts a "Vercel CI" status right next to the deploy's "Vercel" status, and Wren first mistook the wrong one for the deployment ([the fix](https://github.com/kirupa/wren/blob/d435a6b4f26b30bf7a14f868f6378efba54c1df6/lib/github.ts#L151-L157)).
