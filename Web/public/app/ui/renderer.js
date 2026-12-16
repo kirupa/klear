@@ -300,6 +300,23 @@ export function setBlockImageWidth(block, width) {
   block.style.setProperty('--me-image-width', `${Math.round(width)}px`);
 }
 
+const LIST_MARKER = /^(?:[•☐☑]|\d+[.)])[ \t]+/u;
+
+/** Where a list line's marker and its following space end, or `start` when it has none. */
+function listMarkerEnd(text, start, end, spans) {
+  const isList = spans.some(
+    (span) =>
+      (span.style.kind === 'bulletedList' ||
+        span.style.kind === 'numberedList' ||
+        span.style.kind === 'taskList') &&
+      span.renderedRange.location <= start &&
+      maxRange(span.renderedRange) > start
+  );
+  if (!isList) return start;
+  const match = LIST_MARKER.exec(text.slice(0, end - start));
+  return match ? start + match[0].length : start;
+}
+
 /**
  * Emits `[start, end)` into `block`, wrapping runs in inline elements.
  *
@@ -313,6 +330,19 @@ export function setBlockImageWidth(block, width) {
  * document's, which made drawing it cost lines × spans.
  */
 function appendInlineContent(block, text, start, end, spans, resolveImage) {
+  // A list's marker and the space after it sit in a box exactly one hanging
+  // indent wide, so the first line's text starts where its wrapped lines do
+  // whatever the marker's width in the current typeface (Y-3).
+  const markerEnd = listMarkerEnd(text, start, end, spans);
+  if (markerEnd > start) {
+    const marker = document.createElement('span');
+    marker.className = 'me-list-marker';
+    marker.append(text.slice(0, markerEnd - start));
+    block.append(marker);
+    text = text.slice(markerEnd - start);
+    start = markerEnd;
+  }
+
   const touching = spans.filter(
     (span) =>
       (isInline(span.style) || span.style.kind === 'image') &&

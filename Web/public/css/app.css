@@ -626,7 +626,17 @@ body {
 /* Y-3: a hanging indent so wrapped lines align under the text, not the bullet. */
 .me-list {
   padding-left: calc(var(--me-list-indent) * var(--me-text-scale));
-  text-indent: calc((-1 * var(--me-list-indent) + 5px) * var(--me-text-scale));
+  text-indent: calc(-1 * var(--me-list-indent) * var(--me-text-scale));
+}
+
+/* The marker's box fills the hanging indent, so text after it lines up with
+   the wrapped lines below; a wider marker (like "10.") only grows its own box. */
+.me-list-marker {
+  display: inline-block;
+  box-sizing: border-box;
+  min-width: calc(var(--me-list-indent) * var(--me-text-scale));
+  padding-left: calc(5px * var(--me-text-scale));
+  text-indent: 0;
 }
 
 .me-quote {
