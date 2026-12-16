@@ -6,7 +6,11 @@
 
 When we line up a few AI agents so that one sorts a new issue, another writes the change, and another reviews it before it ships, we have what is known as an AI **software factory**. The building blocks for one already exist, on Vercel and elsewhere, and that part is in pretty good shape.
 
-What doesn't have an elegant solution yet is everything around those agents. Work arrives from GitHub, Linear, a chat, or an error alert, and there is no one place to see what each agent did, what it cost, or to step in when something goes sideways. Our agents also only see the code, while the reasons behind it live in old pull requests, design systems, specs, and error reports, so they search a lot and still hand back changes that are only partly done. On top of that, nobody has written down a clear rule for which changes are safe to ship without a person, so teams either review everything by hand or let changes through and hope the tests catch the rest.
+What doesn't have an elegant solution yet is everything around those agents:
+
+- Work arrives from GitHub, Linear, a chat, or an error alert, and there is no one place to see what each agent did, what it cost, or to step in when something goes sideways.
+- Our agents only see the code. The reasons behind it live in old pull requests, design systems, specs, and error reports, so the agents search a lot and still hand back changes that are only partly done.
+- Nobody has written down a clear rule for which changes are safe to ship without a person, so teams either review everything by hand or let changes through and hope the tests catch the rest.
 
 Wren is how I tackled all three of these problems.
 
