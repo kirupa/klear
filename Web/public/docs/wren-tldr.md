@@ -74,3 +74,17 @@ Vercel already has most of what a factory like Wren needs. Let's look at how Wre
 The primitives for running a software factory exist as well as the [Foreman template](https://vercel.com/kb/guide/eve-software-factory) from eve for giving a structure for the agents that will run at each "station" of activity.
 
 The challenge is that this requires a certain degree of sophistication from the developer in setting it up. Adoption of Vercel's software factory will revolve around how good the UX and onboarding will be. With Wren, we address the three biggest gaps that all software factories deal with but solve in inconsistent ways or NOT solve at all. That is why building the control plane, context engine, and the more fine-grained "auto-deployment" settings aligns with Vercel's mission around providing a delightful DX.
+
+## Friction Log
+
+Here are the pieces I had to build or work around, starting with the three we spent the most time on:
+
+- **Control plane.** Vercel has the parts, like [Workflow](https://vercel.com/docs/workflow), [Global Config](https://vercel.com/docs/global-config), and [eve](https://vercel.com/docs/frameworks/agents/eve), but no one place that runs every agent job, shows each step with its model and tokens, and lets me step in. Wren builds that itself ([workflows](https://github.com/kirupa/wren/tree/d435a6b4f26b30bf7a14f868f6378efba54c1df6/workflows)).
+- **Context engine.** Vercel has no managed index of a project's code, so Wren [builds a SQLite file for each commit](https://github.com/kirupa/wren/blob/d435a6b4f26b30bf7a14f868f6378efba54c1df6/lib/engine/build.ts#L59-L143) and keeps it in [Blob](https://vercel.com/docs/vercel-blob). Pull requests, errors, and analytics would need connectors that only Vercel is in a position to offer.
+- **Rules for when a deployment should ship on its own.** [Deployment Checks](https://vercel.com/docs/deployment-checks) hold a bad deploy, but nothing says which changes may go live without a person. Wren keeps those as [ship rules](https://github.com/kirupa/wren/blob/27d737f10efec69ae4c5554e51ad24654f4666aa/lib/ship-rules.ts#L51-L73) on its [Settings tab](https://github.com/kirupa/wren/blob/27d737f10efec69ae4c5554e51ad24654f4666aa/components/ShipRules.tsx).
+- **Shipping after CI.** [Vercel CI](https://vercel.com/docs/ci) runs on a branch, and Wren has to [move main to the exact commit that passed](https://github.com/kirupa/wren/blob/d435a6b4f26b30bf7a14f868f6378efba54c1df6/workflows/steps.ts#L541-L544) by itself.
+- **Webhooks.** GitHub can't call an app behind Vercel Authentication, so Wren's live page [checks for new issues itself](https://github.com/kirupa/wren/blob/d435a6b4f26b30bf7a14f868f6378efba54c1df6/app/api/live/route.ts#L26-L31), and a [Schedule](https://vercel.com/docs/schedules) covers the rest of the time.
+- **A monorepo for Vercel CI.** Klear is a single package, and Vercel CI's tasks needed a [Turborepo workspace](https://github.com/kirupa/klear/blob/4c31de117e63f520ae2483399bf6817e0e6ba3eb/turbo.json) and a new root directory.
+- **Private screenshots.** Wren's [Blob](https://vercel.com/docs/vercel-blob) store is private, so the Reproducer's browser screenshots [live on Wren's job cards](https://github.com/kirupa/wren/blob/d435a6b4f26b30bf7a14f868f6378efba54c1df6/workflows/steps.ts#L368-L381) instead of in the GitHub comment.
+
+The full explainer has a [longer friction log](https://klear.kirupa.com/?read=wren#what-was-the-friction-a-short-log).
