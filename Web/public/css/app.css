@@ -2351,6 +2351,18 @@ body {
 
 /* Where the document would be, when it cannot be. The startup error's box,
    because it is the same kind of news. */
+/* A document read from top to bottom needs its title to stand well apart from
+   its section headings; the editor's closer steps suit a page being written. */
+:root[data-me-mode="read"] {
+  --me-h1-size: 38px;
+  --me-h2-size: 21px;
+  --me-h3-size: 18px;
+}
+
+@media (max-width: 600px) {
+  :root[data-me-mode="read"] { --me-h1-size: 32px; }
+}
+
 /* A reader sees paragraph breaks, not the editor's empty lines: the blank
    line keeps its margins (so headings keep their spacing) and loses its
    height. The 1px keeps its margins from collapsing into its neighbours'. */
