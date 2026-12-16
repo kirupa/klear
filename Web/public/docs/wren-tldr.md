@@ -2,8 +2,6 @@
 
 *15 December 2026*
 
-## The Shortcomings with AI Software Factories Today
-
 AI Software Factories are all the rage these days as timeless SDLC practices get supercharged with agents that run 24/7.
 
 What doesn't have an elegant solution yet is everything around those agents:
