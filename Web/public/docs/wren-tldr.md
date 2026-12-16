@@ -10,7 +10,7 @@ What doesn't have an elegant solution yet is everything around those agents:
 - Our agents only see the code. The reasons behind it live in old pull requests, design systems, specs, and error reports, so the agents search a lot and still hand back changes that are only partly done.
 - Nobody has written down a clear rule for which changes are safe to ship without a person, so teams either review everything by hand or let changes through and hope the tests catch the rest.
 
-I ran into these problems myself while working on my own software factory for kirupa.com, and Wren is how I solved them on Vercel's stack.
+I ran into these problems myself while working on my own software factory for [kirupa.com](https://www.kirupa.com), and Wren is how I solved them on Vercel's stack.
 
 ## Meet Wren
 
