@@ -1,4 +1,4 @@
-# Wren in Two Pages
+# Wren
 
 *15 December 2026*
 
