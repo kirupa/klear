@@ -34,7 +34,7 @@ Wren gives all of the factory's work one home. It works on jobs rather than on G
 
 <img src="https://www.kirupa.com/ai_fundamentals/images/wren_overview_timeline.png?v=2d54eeb3e936" alt="A timeline for Klear issue #13. 12:11:43, the issue is filed, asking to add the Node version to the README. 12:12:32, Wren notices it, 49s later, on its schedule. 12:13:14, the Triager, Scout, and Reviewer have all taken a turn and commented. 12:13:15, the fix starts by itself: a minor, low-risk docs change. 12:26:38, the Reviewer asks for a fix: a missing blank line before a table. 12:28:43, the Reviewer approves, and all 508 tests pass. 12:28:45, the fix is pushed to main, and Fixes #13 closes the issue. 12:29:02, it's live on klear.kirupa.com after Vercel's production deploy. 12:30:05, the context engine is reindexed, so agents now see the change." width="650" height="529">
 
-When a job needs me, my decision sits right there in the Live view too, and whatever I pick is posted back to the GitHub issue.
+When a job needs me, my decision sits right there in the Live view too, and whatever I pick is posted back to the GitHub issue. The Live view also picked up [issue #30](https://github.com/kirupa/klear/issues/30) 8 seconds after I filed it, and that fix was live 1 minute 54 seconds later, using 45,500 tokens over 11 model calls.
 
 **Handling Missing Context**
 
@@ -43,6 +43,15 @@ Wren's context engine is an agent-optimized version of everything a change depen
 <img src="https://www.kirupa.com/ai_fundamentals/images/wren_overview_engine.png?v=ec130f7d45be" alt="Top to bottom. Klear's main branch is rebuilt into a new index whenever a commit lands. The index is one SQLite file per commit, kept in Blob, with six tables (files, fts, symbols, refs, chunks, and meta) and 60-line chunks for ranked search: 421 source files, 1,946 chunks, and 17MB, built in about 2 seconds. Beside the source files sits added context, the ROFL Design System condensed into six sections: color and themes, accessibility, motion, type and spacing, component states, and UI copy. On top of the index sit eight read-only tools (search_code, ranked_search, find_symbol, outline, read_file, list_dir, follow_references, and who_references) and an edit map, the briefing, with files, exact lines, tests, and design rules. The six agents start from the edit map and ask the tools for anything it misses." width="650" height="846">
 
 The engine is re-indexed whenever a commit lands. Before an agent's first model call, it gets an edit map (the exact files and lines it needs to change), so it can go straight to the work. Today the engine holds Klear's source and its design rules, and other sources plug into the same index.
+
+The context engine cut the Implementer's tokens by **42%**. Across ten changes to Klear, each run four times with the engine and four times without it, the tokens went from 1.33 million to about 778,000, and the work took 12% less time. Here are the tokens the Implementer used on each change, averaged over the four runs:
+
+<img src="https://www.kirupa.com/ai_fundamentals/images/wren_overview_context.png?v=2e5f5082cbec" alt="Ten changes to Klear, from a button rename to a focus mode, each run four times with the context engine off and four times with it on. Each row shows the mean tokens the Implementer used on its first pass, engine off in gray and engine on in blue, with the change on the right: Rename a button (copy), 12,716 off and 12,213 on; README shortcut table (docs), 44,228 off and 39,159 on; Accent welcome title (visual), 37,147 off and 16,087 on; Toolbar focus rings (visual, accessibility), 99,459 off and 63,652 on; Word Count dialog (feature), 135,051 off and 125,854 on; Accent block quotes (visual), 48,756 off and 19,389 on; Menu open animation (motion), 23,172 off and 24,376 on; Clear Formatting (logic, with a test), 235,154 off and 108,231 on; Compact toolbar (visual feature), 303,000 off and 184,884 on; Focus mode (feature, with a test), 392,264 off and 184,104 on. All ten together: 1,330,947 tokens off and 777,949 on, -42%. Each row's two bars share one scale." width="650" height="773">
+
+> **Note: Why did the menu animation cost more?**
+> The menu animation used 5% more tokens with the context engine (24,376 against 23,172). It is a small job of about five model calls, and plain `git grep` finds the menu's animation code right away. With the engine on, the Implementer starts from a briefing that also quotes the design system's motion rules, and that briefing is sent again with every model call. The engine saved it less than one call on average (4.2 against 5), and it read a few more lines (76 against 52), so the extra text cost more than the call it saved.
+
+The engine roughly breaks even on the smallest changes. It also made the work cheaper without making first attempts better, since the Reviewer approved 13 of 40 runs without it and 11 of 40 with it.
 
 **Specifying Rules for a Safe Change**
 
@@ -54,20 +63,7 @@ I pick the most lines and files, the highest risk the Reviewer may give, whether
 
 Klear's defaults are strict: low risk only, at most 80 lines in 4 files, no protected files, and all of the requirements turned on. This means that a bug fix also needs a test that failed before the fix and passes once the fix is in, unchanged.
 
-## What Does the Data Say?
-
-The context engine cut the Implementer's tokens by **42%**. Across ten changes to Klear, each run four times with the engine and four times without it, the tokens went from 1.33 million to about 778,000, and the work took 12% less time. Here are the tokens the Implementer used on each change, averaged over the four runs:
-
-<img src="https://www.kirupa.com/ai_fundamentals/images/wren_overview_context.png?v=2e5f5082cbec" alt="Ten changes to Klear, from a button rename to a focus mode, each run four times with the context engine off and four times with it on. Each row shows the mean tokens the Implementer used on its first pass, engine off in gray and engine on in blue, with the change on the right: Rename a button (copy), 12,716 off and 12,213 on; README shortcut table (docs), 44,228 off and 39,159 on; Accent welcome title (visual), 37,147 off and 16,087 on; Toolbar focus rings (visual, accessibility), 99,459 off and 63,652 on; Word Count dialog (feature), 135,051 off and 125,854 on; Accent block quotes (visual), 48,756 off and 19,389 on; Menu open animation (motion), 23,172 off and 24,376 on; Clear Formatting (logic, with a test), 235,154 off and 108,231 on; Compact toolbar (visual feature), 303,000 off and 184,884 on; Focus mode (feature, with a test), 392,264 off and 184,104 on. All ten together: 1,330,947 tokens off and 777,949 on, -42%. Each row's two bars share one scale." width="650" height="773">
-
-> **Note: Why did the menu animation cost more?**
-> The menu animation used 5% more tokens with the context engine (24,376 against 23,172). It is a small job of about five model calls, and plain `git grep` finds the menu's animation code right away. With the engine on, the Implementer starts from a briefing that also quotes the design system's motion rules, and that briefing is sent again with every model call. The engine saved it less than one call on average (4.2 against 5), and it read a few more lines (76 against 52), so the extra text cost more than the call it saved.
-
-The engine roughly breaks even on the smallest changes. It also made the work cheaper without making first attempts better, since the Reviewer approved 13 of 40 runs without it and 11 of 40 with it. A few more results look as follows:
-
-- [Issue #30](https://github.com/kirupa/klear/issues/30) was picked up 8 seconds after I filed it, and it was live 1 minute 54 seconds later, using 45,500 tokens over 11 model calls.
-- Wren refused to ship [a fix](https://github.com/kirupa/klear/pull/28) that passed Vercel CI, because it was 824 lines and it edited the test that proves it.
-- On [issue #20](https://github.com/kirupa/klear/issues/20), the Reproducer's test failed on the bug, and the Reviewer caught a first fix that missed a case.
+Wren has already refused to ship [a fix](https://github.com/kirupa/klear/pull/28) that passed Vercel CI, because it was 824 lines and it edited the test that proves it. On [issue #20](https://github.com/kirupa/klear/issues/20), the Reproducer's test failed on the bug, and the Reviewer caught a first fix that missed a case.
 
 ## Why Should Vercel Build This?
 
