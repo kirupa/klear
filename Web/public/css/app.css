@@ -695,6 +695,8 @@ body {
 }
 
 .me-link { color: var(--me-accent); text-decoration: underline; }
+/* Dark accents can be too dim for text; lift them toward the primary text. */
+[data-appearance="dark"] .me-link { color: color-mix(in srgb, var(--me-accent) 8%, var(--me-primary-text)); }
 
 .me-image {
   display: inline-flex;
