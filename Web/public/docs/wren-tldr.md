@@ -4,7 +4,7 @@
 
 ## The Shortcomings with AI Software Factories Today
 
-When we line up a few AI agents so that one sorts a new issue, another writes the change, and another reviews it before it ships, we have what is known as an AI **software factory**. The building blocks for one already exist, on Vercel and elsewhere, and that part is in pretty good shape.
+AI Software Factories are all the rage these days as timeless SDLC practices get supercharged with agents that run 24/7.
 
 What doesn't have an elegant solution yet is everything around those agents:
 
