@@ -116,7 +116,7 @@ Each step is there to build confidence in the system. When someone watches our a
 
 ## Friction Log
 
-Here are the spots where building Wren on Vercel made me happy, blocked me, or slowed me down. 🟢 means it was a delight, 🔴 means I was blocked, and ⚠️ means I found a way around it:
+Here are the spots where building Wren on Vercel made me happy (🟢), blocked me (🔴), or slowed me down (⚠️):
 
 - 🟢 Vercel's docs are easy for an agent to use. Every page can be read as Markdown and searched from the terminal with `npx vercel docs`. eve also ships its docs inside its package, so my coding agent read them right there and built Wren's chat quickly.
 - 🟢 [Sandbox](https://vercel.com/docs/vercel-sandbox) was a pleasant surprise. Each job's VM comes with root access, so installing PHP and Chromium for the browser tests took about a minute.
