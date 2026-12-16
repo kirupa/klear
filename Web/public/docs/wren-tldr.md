@@ -10,11 +10,11 @@ What doesn't have an elegant solution yet is everything around those agents:
 - Our agents only see the code. The reasons behind it live in old pull requests, design systems, specs, and error reports, so the agents search a lot and still hand back changes that are only partly done.
 - Nobody has written down a clear rule for which changes are safe to ship without a person, so teams either review everything by hand or let changes through and hope the tests catch the rest.
 
-I ran into all three while running Nightowl, the agent factory that looks after kirupa.com, and Wren is how I tackled them.
+I ran into all three of these while running Nightowl, the software factory that looks after kirupa.com. Wren is how I tackled them.
 
 ## Meet Wren
 
-[Wren](https://wren-three-plum.vercel.app/) is a small software factory I built on Vercel. Here it is, watching Klear's GitHub issues:
+Here is [Wren](https://wren-three-plum.vercel.app/), running live on Vercel and watching Klear's GitHub issues:
 
 <img src="https://www.kirupa.com/temp/images/wren_live_watching.png?v=36fcd1cc94e8" alt="Wren's Live tab in a browser window at wren-three-plum.vercel.app, for kirupa/klear, with Auto-ship on. A pulsing blue dot sits above the heading Watching kirupa/klear for new issues, which says to open an issue on GitHub and it appears within a few seconds, then the agents take their turns from triage to a fix running in production, and each step shows what it did. Below a button, Open a new issue on GitHub, the policy line reads: triage on, auto-fix on for clear, low-risk issues, auto-ship on, up to 80 lines in 4 files at low risk, and Vercel CI gates production. Recent issues lists eight: #32, an alternate Paper background, shipped; #31, README names a browser scenario that doesn't exist, shipped; #30, say how to run one browser scenario, shipped; #22, Format menu runs off the bottom of a short window, needs you; and #20, #18, #16, and #13, all shipped." width="650" height="553">
 
@@ -22,7 +22,7 @@ Wren is a control plane that gives someone (right now, just me) visibility into 
 
 What you are seeing is a live version of Wren that works on the codebase for [Klear](https://klear.kirupa.com/), the Markdown editor I write in. It is also the editor you are reading this document in right now.
 
-Wren is for a solo builder or a small team with a live product and a steady trickle of small issues, like copy fixes, docs, small bugs, and small UI changes. Klear existed before this project, and Wren is the new part I built for this exercise.
+Wren is for a solo builder or a small team with a live product and a steady trickle of small issues, like copy fixes, docs updates, little bugs, and UI tweaks. Klear existed before this project, and Wren is the new part I built for this exercise.
 
 ## What Does Wren Do?
 
@@ -69,12 +69,12 @@ Wren has already refused to ship [a fix](https://github.com/kirupa/klear/pull/28
 
 I kept Wren to one repo and one kind of work, which is the steady trickle of small changes a test can check. Here is what I chose not to build:
 
-- Big features and design taste. Those still go to a person, and Wren only helps by scoping them on the issue.
-- More than one repo or more than one person. Wren looks after Klear, and anyone using it today acts as me.
-- A Linear connection. Wren reads GitHub issues and its own chat today, and Linear would be one more source.
-- Accounts, billing, and a bill per job. Wren counts every agent's tokens, but nothing charges for them.
+- Big features and design taste still go to a person, and Wren only helps by scoping them on the issue.
+- Wren looks after one repo, Klear, and it has one user. Anyone using it today acts as me.
+- Wren doesn't connect to Linear yet. It reads GitHub issues and its own chat, and Linear would be one more source.
+- There are no accounts or billing. Wren counts every agent's tokens, but nothing charges for them.
 
-If I had to cut Wren down to one piece, I'd keep the ship rules and the Live view. Together they decide what may go live without a person, and they show why.
+If I had to cut Wren down to one piece, I'd keep the ship rules and the Live view. The ship rules decide what may go live without a person, and the Live view shows why.
 
 ## Why Should Vercel Build This?
 
@@ -141,8 +141,8 @@ Some moments changed what I let the agents do on their own, what context they ge
 - The Reproducer kept reading source code when it should have been looking at the page. I gave it a [`look_at_page` tool](https://github.com/kirupa/wren/blob/d435a6b4f26b30bf7a14f868f6378efba54c1df6/workflows/steps.ts#L349-L359) that opens Klear in a real browser at any window size.
 - The chat kept researching when it should have handed the work off. Its search tools now [go away after four lookups](https://github.com/kirupa/wren/blob/d435a6b4f26b30bf7a14f868f6378efba54c1df6/agent/lib/wren.ts#L48), so it answers or starts the job.
 - My first context engine made the agents more expensive. The Implementer read the briefing and then searched as if it hadn't, so the briefing became an edit map with exact lines, and I [took six unused tools away from the Implementer](https://github.com/kirupa/wren/blob/d435a6b4f26b30bf7a14f868f6378efba54c1df6/workflows/agent-steps.ts#L138-L141).
-- A wrong detail in an issue ships as fast as a right one. My first draft of [issue #30](https://github.com/kirupa/klear/issues/30) named an example file that doesn't exist, and the Scout, the Implementer, and the Reviewer all trusted it, so it was live in under two minutes. Wren fixed it from [issue #31](https://github.com/kirupa/klear/issues/31) in 1 minute 42 seconds, and checking that every path a docs change names really exists is next on my list.
-- Evals caught what I didn't. Both reviewers rated a one-line `vercel.json` change as low risk, and the chat would have started a second fix for an issue that already had one waiting. The prompts now cover both cases, and 62 live eval cases run the real agents to keep it that way.
+- A wrong detail in an issue ships as fast as a right one. My first draft of [issue #30](https://github.com/kirupa/klear/issues/30) named an example file that doesn't exist, and the Scout, the Implementer, and the Reviewer all trusted it, so it was live in under two minutes. Wren fixed it from [issue #31](https://github.com/kirupa/klear/issues/31) in 1 minute 42 seconds. Next on my list is checking that every path a docs change names really exists.
+- The evals I wrote at the end found two problems I had missed. Both reviewers rated a one-line `vercel.json` change as low risk, and the chat would have started a second fix for an issue that already had one waiting. The prompts now cover both cases, and 62 live eval cases run the real agents so those mistakes don't come back.
 
 ## Why Shouldn't Vercel Build This?
 
@@ -154,4 +154,4 @@ There are good reasons to hold off, too:
 
 Even so, I still believe there is huge developer value in Vercel building this. GitHub and Linear see the issues, but Vercel is the one that builds, previews, tests, and deploys the code. That puts Vercel in the best spot to connect an issue to the exact deploy that fixed it, and to decide when a change is safe to go live without a person. Developers would get all of that from the platform they already deploy on, with nothing new to wire together.
 
-The full write-up, with a link to the code behind every claim, is [Wren: A Software Factory Built on Vercel](https://klear.kirupa.com/?read=wren).
+The full write-up, [Wren: A Software Factory Built on Vercel](https://klear.kirupa.com/?read=wren), links to the code behind every claim.
