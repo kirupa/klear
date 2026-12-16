@@ -42,6 +42,7 @@ export function buildMenus(root, commands, state) {
     for (const menu of menus) {
       menu.list.hidden = true;
       menu.button.setAttribute('aria-expanded', 'false');
+      menu.list.style.maxHeight = '';
     }
     openList = null;
   }
@@ -72,6 +73,10 @@ export function buildMenus(root, commands, state) {
       list.replaceChildren(...items.map((item) => renderItem(item, closeAll)));
       list.hidden = false;
       button.setAttribute('aria-expanded', 'true');
+      // Measure and cap maxHeight so the menu never extends past the bottom of the window.
+      const rect = list.getBoundingClientRect();
+      const maxHeight = Math.max(120, innerHeight - rect.top - 8);
+      list.style.maxHeight = `${maxHeight}px`;
       openList = list;
     };
 
