@@ -2351,6 +2351,15 @@ body {
 
 /* Where the document would be, when it cannot be. The startup error's box,
    because it is the same kind of news. */
+/* A reader sees paragraph breaks, not the editor's empty lines: the blank
+   line keeps its margins (so headings keep their spacing) and loses its
+   height. The 1px keeps its margins from collapsing into its neighbours'. */
+:root[data-me-mode="read"] .me-block--blank {
+  height: 0;
+  padding-top: 1px;
+  overflow: hidden;
+}
+
 .me-reader-message {
   max-width: 560px;
   margin: 12vh auto;

@@ -151,6 +151,7 @@ async function open({ name, valid }) {
   renderInto(surface, model, (destination) => imageSource(destination, documentURL));
   surface.removeAttribute('aria-busy');
   current = { model, documentURL };
+  markBlankLines();
 
   linkHeadings();
   makeLinks(documentURL);
@@ -169,6 +170,19 @@ async function open({ name, valid }) {
 }
 
 /** Says what went wrong where the document would have been, rather than an empty page. */
+/**
+ * Marks the blank lines between paragraphs. The editor shows each one as a
+ * full empty line, because that is where the caret goes; a reader only needs
+ * the paragraph break, so the stylesheet shrinks these to a sliver.
+ */
+function markBlankLines() {
+  for (const block of surface.querySelectorAll('.me-block')) {
+    if (block.className === 'me-block' && block.textContent === '' && !block.querySelector('img')) {
+      block.classList.add('me-block--blank');
+    }
+  }
+}
+
 function showProblem(title, detail, { retry = false } = {}) {
   surface.hidden = true;
   surface.removeAttribute('aria-busy');
