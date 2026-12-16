@@ -65,17 +65,17 @@ Wren has already refused to ship [a fix](https://github.com/kirupa/klear/pull/28
 
 ## Why Should Vercel Build This?
 
-The challenge is that this requires a certain degree of sophistication from the developer in setting it up. Adoption of Vercel's software factory will revolve around how good the UX and onboarding will be. With Wren, we address the three biggest gaps that all software factories deal with but solve in inconsistent ways or NOT solve at all. That is why building the control plane, context engine, and the more fine-grained "auto-deployment" settings aligns with Vercel's mission around providing a delightful DX.
+As development gets democratized, the people building on Vercel will include a much larger group who have never worked with a dashboard full of serverless primitives like Functions, Blob, and Global Config. Those builders think about their product in plainer terms: what is being worked on, what needs them, and what went live. They will want a place to manage their software factory that matches that view of the world.
 
-As development gets democratized, the people building on Vercel will include a much larger group who have never worked with a dashboard full of serverless primitives like Functions, Blob, and Global Config. Those builders think about their product in plainer terms: what is being worked on, what needs them, and what went live. They will want a place to manage their factory that matches that view of the world, and the control plane is my first try at that place.
+Today, setting up a software factory takes a certain degree of sophistication. The primitives for running one already exist on Vercel, and eve's [Foreman template](https://vercel.com/kb/guide/eve-software-factory) gives the agents a structure for each "station" of activity. Someone still has to wire all of it together, though, so adoption of Vercel's software factory will come down to how good the UX and onboarding are.
 
 That is why friction-free onboarding to the software factory should be our P0. A new builder should be able to connect a repo, say in plain words which changes may ship on their own, and watch their first issue go live, all without learning Workflow, Sandbox, or Deployment Checks first. Wren already shows that last step can happen fast. On Klear, a one-line issue went live in under two minutes, and nobody had to touch it.
 
-Wren would also be a natural addition to the services Vercel already offers. Vercel already has most of what a factory like Wren needs. Let's look at how Wren's pieces line up with Vercel's services:
+Wren gets there by closing the three biggest gaps that every software factory deals with but solves in inconsistent ways or NOT at all: the control plane, the context engine, and the fine-grained "auto-deployment" settings. Building those three aligns with Vercel's mission of providing a delightful DX, and they would sit naturally beside the services Vercel already offers. Let's look at how Wren's pieces line up with those services:
 
 <img src="https://www.kirupa.com/ai_fundamentals/images/wren_overview_vercel.png?v=7eb83d09d5e7" alt="Fourteen Vercel services that Wren uses: Functions for the app and its API, the AI Gateway for the models in early versions of Wren, the AI SDK for tools and typed answers, Workflow for steps that resume, Sandbox for one machine VM per change, Blob for jobs and the index, Runtime Cache for the current index, Global Config for switches and limits, Schedules that run every minute, Deployments for preview and live, Protection so only I get in, Vercel CI for the tests, build, and smoke test, Deployment Checks that hold bad deploys, and eve for the chat agent. Below them, two pieces Wren builds itself: the control plane (what runs next, what may ship, approvals, and the changelist) and the context engine (the code and design rules, pre-read for agents: an index, eight tools, and edit maps)." width="650" height="612">
 
-The primitives for running a software factory exist as well as the [Foreman template](https://vercel.com/kb/guide/eve-software-factory) from eve for giving a structure for the agents that will run at each "station" of activity.
+Look at the bottom row. The control plane and the context engine are the two pieces Wren had to build itself, and they are also the first things a new builder would touch.
 
 ## Friction Log
 
