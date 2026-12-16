@@ -48,6 +48,7 @@ $asset = static fn (string $path): string => $assetBase === '' ? $path : "$asset
 <title>Klear</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="<?= htmlspecialchars($asset('css/themes.css'), ENT_QUOTES) ?>">
+<link rel="stylesheet" href="<?= htmlspecialchars($asset('css/paper.css'), ENT_QUOTES) ?>">
 <link rel="stylesheet" href="<?= htmlspecialchars($asset('css/app.css'), ENT_QUOTES) ?>">
 <!-- The critique's typefaces. Outside the versioned asset tree on purpose: a
      stylesheet inside it resolves url() from wherever the deploy put it, which

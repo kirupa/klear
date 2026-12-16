@@ -40,6 +40,7 @@ export const THEME_COLORS = [
 export const APPEARANCE_MODES = [
   { id: 'light', title: 'Light' },
   { id: 'dark', title: 'Dark' },
+  { id: 'paper', title: 'Paper' },
 ];
 
 const isColor = (value) => THEME_COLORS.some((color) => color.id === value);
@@ -130,6 +131,7 @@ function swatchButton(color, isActive, onSelect) {
 const MODE_ICONS = {
   light: '<circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.2 1.2M11.8 11.8L13 13M13 3l-1.2 1.2M4.2 11.8L3 13"/>',
   dark: '<path d="M13 9.5A5.6 5.6 0 0 1 6.5 3a5.6 5.6 0 1 0 6.5 6.5z"/>',
+  paper: '<path d="M3.5 1.5h6l3 3v10h-9z"/><path d="M9.5 1.5v3h3"/>',
 };
 
 function modeButton(mode, isActive, onSelect) {

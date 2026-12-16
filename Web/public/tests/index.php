@@ -17,6 +17,7 @@ declare(strict_types=1);
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Klear — Tests</title>
 <link rel="stylesheet" href="../css/themes.css">
+<link rel="stylesheet" href="../css/paper.css">
 <style>
   body {
     margin: 0;
