@@ -77,8 +77,13 @@ The challenge is that this requires a certain degree of sophistication from the 
 
 ## Friction Log
 
-Here are the spots where building Wren on Vercel blocked me, slowed me down, or made me happy. 🔴 means I was blocked, ⚠️ means I found a way around it, and 🟢 means it was a delight:
+Here are the spots where building Wren on Vercel made me happy, blocked me, or slowed me down. 🟢 means it was a delight, 🔴 means I was blocked, and ⚠️ means I found a way around it:
 
+- 🟢 Vercel's docs are easy for an agent to use. Every page can be read as Markdown and searched from the terminal with `npx vercel docs`. eve also ships its docs inside its package, so my coding agent read them right there and built Wren's chat quickly.
+- 🟢 [Sandbox](https://vercel.com/docs/vercel-sandbox) was a pleasant surprise. Each job's VM comes with root access, so installing PHP and Chromium for the browser tests took about a minute.
+- 🟢 I could redeploy Wren in the middle of a job without breaking it. [Workflow](https://vercel.com/docs/workflow) picks the job back up at the step it was on instead of starting over. A job waiting for me to approve or reject it stays paused until I get to it, and nothing has to keep running in the meantime.
+- 🟢 I pushed a commit I knew would fail, and [Deployment Checks](https://vercel.com/docs/deployment-checks) kept klear.kirupa.com serving the last good version.
+- 🟢 I dropped the [Copilot SDK](https://github.com/microsoft/copilot-sdk)'s native runtime into a Vercel Function, and it loaded on the first try.
 - 🔴 Wren can only build and test Klear's web app. Klear's repo also holds its macOS, Windows, and iOS apps, and checking those builds needs machines and simulators I couldn't get on Vercel. Validating non-web builds like these would be excellent.
 - 🔴 I couldn't run my GitHub Copilot subscription through Vercel's [AI Gateway](https://vercel.com/docs/ai-gateway). The gateway works with API keys, either its own or ones I bring from a model provider, and a Copilot subscription doesn't come with one. So Wren runs the [Copilot SDK](https://github.com/microsoft/copilot-sdk) inside its own functions instead, and it [signs in with my GitHub token](https://github.com/kirupa/wren/blob/d435a6b4f26b30bf7a14f868f6378efba54c1df6/lib/copilot.ts#L25-L47).
 - ⚠️ Vercel doesn't have a control plane, a context engine, or rules for when a change may ship on its own. I built all three into Wren, and [What Does Wren Do?](#what-does-wren-do) covers each of them.
@@ -90,8 +95,3 @@ Here are the spots where building Wren on Vercel blocked me, slowed me down, or 
 - ⚠️ The Sandbox SDK reads its OIDC credentials from the request that is currently running. The Copilot SDK calls Wren's tools from native code, outside of that request, so at first every tool call failed. I fixed it by [running each tool inside a saved copy of the request's context](https://github.com/kirupa/wren/blob/d435a6b4f26b30bf7a14f868f6378efba54c1df6/lib/copilot.ts#L87-L100).
 - ⚠️ eve wouldn't bundle Wren's Workflow code, so the chat's tools [call Wren's API](https://github.com/kirupa/wren/blob/d435a6b4f26b30bf7a14f868f6378efba54c1df6/agent/lib/wren.ts) over HTTP instead. While Wren was behind Vercel Authentication, those calls into my own app also needed [Protection Bypass for Automation](https://vercel.com/docs/deployment-protection/methods-to-bypass-deployment-protection/protection-bypass-automation).
 - ⚠️ When my coding agent ran [`vercel env rm`](https://vercel.com/docs/cli/env), the CLI refused to delete the variable until I approved it myself, even with `--yes`. It slowed me down, but I think it's the right default.
-- 🟢 Vercel's docs are easy for an agent to use. Every page can be read as Markdown and searched from the terminal with `npx vercel docs`. eve also ships its docs inside its package, so my coding agent read them right there and built Wren's chat quickly.
-- 🟢 [Sandbox](https://vercel.com/docs/vercel-sandbox) was a pleasant surprise. Each job's VM comes with root access, so installing PHP and Chromium for the browser tests took about a minute.
-- 🟢 I could redeploy Wren in the middle of a job without breaking it. [Workflow](https://vercel.com/docs/workflow) picks the job back up at the step it was on instead of starting over. A job waiting for me to approve or reject it stays paused until I get to it, and nothing has to keep running in the meantime.
-- 🟢 I pushed a commit I knew would fail, and [Deployment Checks](https://vercel.com/docs/deployment-checks) kept klear.kirupa.com serving the last good version.
-- 🟢 I dropped the [Copilot SDK](https://github.com/microsoft/copilot-sdk)'s native runtime into a Vercel Function, and it loaded on the first try.
