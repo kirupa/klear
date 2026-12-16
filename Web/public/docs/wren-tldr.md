@@ -77,6 +77,17 @@ Wren gets there by closing the three biggest gaps that every software factory de
 
 Look at the bottom row. The control plane and the context engine are the two pieces Wren had to build itself, and they are also the first things a new builder would touch.
 
+## How Would We Take This to Market?
+
+Our go-to-market starts with friction-free onboarding, which means getting someone from the issue tracker they already use to a working software factory as fast as possible. Their first run would go like this:
+
+1. They connect their existing GitHub or Linear issue tracker to Vercel. That one step brings all of their issues into Vercel, and they see every one of them in a single view.
+2. With one click, they run our triage and classifier agents on the open issues. The agents read each issue, sort it by kind, risk, and size, and come back with a first analysis of the project's current state, like how many issues are small docs fixes and how many need a person.
+3. AI suggests smart defaults for the auto-deployment gates, based on that analysis. A project full of one-line fixes might start with small changes shipping on their own, while a project with a lot of risky work starts with every change waiting for review. They can adjust any gate before anything ships.
+4. From then on, the issues that don't need a person get fixed and shipped automatically, and everything else waits for them with the evidence they need to decide.
+
+Each step is there to build confidence in the system. When someone watches our agents handle their own issues the way they would have, and sees the gates they picked hold back the risky changes, they start to trust it. That trust is what lets them sleep soundly at night while the issues that don't require them get solved.
+
 ## Friction Log
 
 Here are the spots where building Wren on Vercel made me happy, blocked me, or slowed me down. 🟢 means it was a delight, 🔴 means I was blocked, and ⚠️ means I found a way around it:
