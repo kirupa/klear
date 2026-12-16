@@ -2,6 +2,16 @@
 
 *15 December 2026*
 
+## The Shortcomings with AI Software Factories Today
+
+When we line up a few AI agents so that one sorts a new issue, another writes the change, and another reviews it before it ships, we have what is known as an AI **software factory**. The building blocks for one already exist, on Vercel and elsewhere, and that part is in pretty good shape.
+
+What doesn't have an elegant solution yet is everything around those agents. Work arrives from GitHub, Linear, a chat, or an error alert, and there is no one place to see what each agent did, what it cost, or to step in when something goes sideways. Our agents also only see the code, while the reasons behind it live in old pull requests, design systems, specs, and error reports, so they search a lot and still hand back changes that are only partly done. On top of that, nobody has written down a clear rule for which changes are safe to ship without a person, so teams either review everything by hand or let changes through and hope the tests catch the rest.
+
+Wren is how I tackled all three of these problems.
+
+## Meet Wren
+
 [Wren](https://wren-three-plum.vercel.app/) is a small software factory I built on Vercel. Here it is, watching Klear's GitHub issues:
 
 <img src="https://www.kirupa.com/temp/images/wren_live_watching.png?v=36fcd1cc94e8" alt="Wren's Live tab in a browser window at wren-three-plum.vercel.app, for kirupa/klear, with Auto-ship on. A pulsing blue dot sits above the heading Watching kirupa/klear for new issues, which says to open an issue on GitHub and it appears within a few seconds, then the agents take their turns from triage to a fix running in production, and each step shows what it did. Below a button, Open a new issue on GitHub, the policy line reads: triage on, auto-fix on for clear, low-risk issues, auto-ship on, up to 80 lines in 4 files at low risk, and Vercel CI gates production. Recent issues lists eight: #32, an alternate Paper background, shipped; #31, README names a browser scenario that doesn't exist, shipped; #30, say how to run one browser scenario, shipped; #22, Format menu runs off the bottom of a short window, needs you; and #20, #18, #16, and #13, all shipped." width="650" height="553">
