@@ -153,5 +153,3 @@ There are good reasons to hold off, too:
 - The customization might not need its own screen at all. Most of what Wren's Settings tab changes could be one call to an AI agent. Someone could say "let UI changes wait for me, and allow up to 120 lines," and the agent would set the right parameters. That person never has to learn what a protected path or a Deployment Check is. They only need to know the rules they want.
 
 Even so, I still believe there is huge developer value in Vercel building this. GitHub and Linear see the issues, but Vercel is the one that builds, previews, tests, and deploys the code. That puts Vercel in the best spot to connect an issue to the exact deploy that fixed it, and to decide when a change is safe to go live without a person. Developers would get all of that from the platform they already deploy on, with nothing new to wire together.
-
-The full write-up, [Wren: A Software Factory Built on Vercel](https://klear.kirupa.com/?read=wren), links to the code behind every claim.
