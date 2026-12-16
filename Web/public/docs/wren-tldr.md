@@ -73,6 +73,10 @@ The primitives for running a software factory exist as well as the [Foreman temp
 
 The challenge is that this requires a certain degree of sophistication from the developer in setting it up. Adoption of Vercel's software factory will revolve around how good the UX and onboarding will be. With Wren, we address the three biggest gaps that all software factories deal with but solve in inconsistent ways or NOT solve at all. That is why building the control plane, context engine, and the more fine-grained "auto-deployment" settings aligns with Vercel's mission around providing a delightful DX.
 
+As development gets democratized, the people building on Vercel will include a much larger group who have never worked with a dashboard full of serverless primitives like Functions, Blob, and Global Config. Those builders think about their product in plainer terms: what is being worked on, what needs them, and what went live. They will want a place to manage their factory that matches that view of the world, and the control plane is my first try at that place.
+
+That is why friction-free onboarding to the software factory should be our P0. A new builder should be able to connect a repo, say in plain words which changes may ship on their own, and watch their first issue go live, all without learning Workflow, Sandbox, or Deployment Checks first. Wren already shows that last step can happen fast. On Klear, a one-line issue went live in under two minutes, and nobody had to touch it.
+
 ## Friction Log
 
 Here are the spots where building Wren on Vercel made me happy, blocked me, or slowed me down. 🟢 means it was a delight, 🔴 means I was blocked, and ⚠️ means I found a way around it:
@@ -93,3 +97,11 @@ Here are the spots where building Wren on Vercel made me happy, blocked me, or s
 - ⚠️ The Sandbox SDK reads its OIDC credentials from the request that is currently running. The Copilot SDK calls Wren's tools from native code, outside of that request, so at first every tool call failed. I fixed it by [running each tool inside a saved copy of the request's context](https://github.com/kirupa/wren/blob/d435a6b4f26b30bf7a14f868f6378efba54c1df6/lib/copilot.ts#L87-L100).
 - ⚠️ eve wouldn't bundle Wren's Workflow code, so the chat's tools [call Wren's API](https://github.com/kirupa/wren/blob/d435a6b4f26b30bf7a14f868f6378efba54c1df6/agent/lib/wren.ts) over HTTP instead. While Wren was behind Vercel Authentication, those calls into my own app also needed [Protection Bypass for Automation](https://vercel.com/docs/deployment-protection/methods-to-bypass-deployment-protection/protection-bypass-automation).
 - ⚠️ When my coding agent ran [`vercel env rm`](https://vercel.com/docs/cli/env), the CLI refused to delete the variable until I approved it myself, even with `--yes`. It slowed me down, but I think it's the right default.
+
+## Why Shouldn't Vercel Build This?
+
+There are good reasons to hold off, too:
+
+- GitHub already shows a lot of what Wren's control plane shows. Pull requests carry their checks, reviews, and deployments, and GitHub's own coding agent can pick up an issue and report its progress right on it. As more of the work moves to agents, GitHub can add the rest of that visibility where teams already look.
+- Linear is in a similar spot for planning. Every issue already has a status and an owner, and agents can be assigned issues like any teammate. A team that lives in Linear may want to see an agent's progress there rather than in another app.
+- The customization might not need its own screen at all. Most of what Wren's Settings tab changes could be one call to an AI agent. Someone could say "let UI changes wait for me, and allow up to 120 lines," and the agent would set the right parameters. That person never has to learn what a protected path or a Deployment Check is. They only need to know the rules they want.
