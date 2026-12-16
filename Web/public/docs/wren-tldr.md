@@ -10,7 +10,7 @@ What doesn't have an elegant solution yet is everything around those agents:
 - Our agents only see the code. The reasons behind it live in old pull requests, design systems, specs, and error reports, so the agents search a lot and still hand back changes that are only partly done.
 - Nobody has written down a clear rule for which changes are safe to ship without a person, so teams either review everything by hand or let changes through and hope the tests catch the rest.
 
-Wren is how I tackled all three of these problems.
+I ran into all three while running Nightowl, the agent factory that looks after kirupa.com, and Wren is how I tackled them.
 
 ## Meet Wren
 
@@ -21,6 +21,8 @@ Wren is how I tackled all three of these problems.
 Wren is a control plane that gives someone (right now, just me) visibility into what my software factory is doing. One can see the current status of tasks, follow-up on items that require human input, customize settings, and chat with the "factory" directly from within Wren itself.
 
 What you are seeing is a live version of Wren that works on the codebase for [Klear](https://klear.kirupa.com/), the Markdown editor I write in. It is also the editor you are reading this document in right now.
+
+Wren is for a solo builder or a small team with a live product and a steady trickle of small issues, like copy fixes, docs, small bugs, and small UI changes. Klear existed before this project, and Wren is the new part I built for this exercise.
 
 ## What Does Wren Do?
 
@@ -49,7 +51,7 @@ The context engine cut the Implementer's tokens by **42%**. Across ten changes t
 > **Note: Why did the menu animation cost more?**
 > The menu animation used 5% more tokens with the context engine (24,376 against 23,172). It is a small job of about five model calls, and plain `git grep` finds the menu's animation code right away. With the engine on, the Implementer starts from a briefing that also quotes the design system's motion rules, and that briefing is sent again with every model call. The engine saved it less than one call on average (4.2 against 5), and it read a few more lines (76 against 52), so the extra text cost more than the call it saved.
 
-The engine roughly breaks even on the smallest changes. It also made the work cheaper without making first attempts better, since the Reviewer approved 13 of 40 runs without it and 11 of 40 with it.
+The engine roughly breaks even on the smallest changes. It also made the work cheaper without making first attempts better, since the Reviewer approved 13 of 40 runs without it and 11 of 40 with it. Both sides of every comparison used the same Implementer and the same models, so the chart measures the context engine itself.
 
 **Specifying Rules for a Safe Change**
 
@@ -62,6 +64,17 @@ I pick the most lines and files, the highest risk the Reviewer may give, whether
 Klear's defaults are strict: low risk only, at most 80 lines in 4 files, no protected files, and all of the requirements turned on. This means that a bug fix also needs a test that failed before the fix and passes once the fix is in, unchanged.
 
 Wren has already refused to ship [a fix](https://github.com/kirupa/klear/pull/28) that passed Vercel CI, because it was 824 lines and it edited the test that proves it. On [issue #20](https://github.com/kirupa/klear/issues/20), the Reproducer's test failed on the bug, and the Reviewer caught a first fix that missed a case.
+
+## What Did I Leave Out?
+
+I kept Wren to one repo and one kind of work, which is the steady trickle of small changes a test can check. Here is what I chose not to build:
+
+- Big features and design taste. Those still go to a person, and Wren only helps by scoping them on the issue.
+- More than one repo or more than one person. Wren looks after Klear, and anyone using it today acts as me.
+- A Linear connection. Wren reads GitHub issues and its own chat today, and Linear would be one more source.
+- Accounts, billing, and a bill per job. Wren counts every agent's tokens, but nothing charges for them.
+
+If I had to cut Wren down to one piece, I'd keep the ship rules and the Live view. Together they decide what may go live without a person, and they show why.
 
 ## Why Should Vercel Build This?
 
@@ -76,6 +89,13 @@ Wren gets there by closing the three biggest gaps that every software factory de
 <img src="https://www.kirupa.com/ai_fundamentals/images/wren_overview_vercel.png?v=7eb83d09d5e7" alt="Fourteen Vercel services that Wren uses: Functions for the app and its API, the AI Gateway for the models in early versions of Wren, the AI SDK for tools and typed answers, Workflow for steps that resume, Sandbox for one machine VM per change, Blob for jobs and the index, Runtime Cache for the current index, Global Config for switches and limits, Schedules that run every minute, Deployments for preview and live, Protection so only I get in, Vercel CI for the tests, build, and smoke test, Deployment Checks that hold bad deploys, and eve for the chat agent. Below them, two pieces Wren builds itself: the control plane (what runs next, what may ship, approvals, and the changelist) and the context engine (the code and design rules, pre-read for agents: an index, eight tools, and edit maps)." width="650" height="612">
 
 Look at the bottom row. The control plane and the context engine are the two pieces Wren had to build itself, and they are also the first things a new builder would touch.
+
+If I were setting Vercel's priorities, they would go in this order:
+
+1. P0 is friction-free onboarding. Someone connects GitHub or Linear, sees every issue, runs the triage agents on the open ones, and starts from smart defaults for the ship gates.
+2. P1 is a context engine as a service. It indexes every push, briefs every agent before its first model call, and connects sources beyond the code, like pull requests, error reports, analytics, and the design system.
+3. P2 is ship rules and approvals as project settings. A change ships only after Vercel CI passes on that exact commit, and Vercel CI gains browser checks so a UI bug can be proven.
+4. P3 is a bill per job and checks beyond the web. Each change shows the tokens every agent spent on it, and native builds like Klear's macOS, Windows, and iOS apps get validated too.
 
 ## How Would We Take This to Market?
 
@@ -113,6 +133,17 @@ Here are the spots where building Wren on Vercel made me happy, blocked me, or s
 - ⚠️ eve wouldn't bundle Wren's Workflow code, so the chat's tools [call Wren's API](https://github.com/kirupa/wren/blob/d435a6b4f26b30bf7a14f868f6378efba54c1df6/agent/lib/wren.ts) over HTTP instead. While Wren was behind Vercel Authentication, those calls into my own app also needed [Protection Bypass for Automation](https://vercel.com/docs/deployment-protection/methods-to-bypass-deployment-protection/protection-bypass-automation).
 - ⚠️ When my coding agent ran [`vercel env rm`](https://vercel.com/docs/cli/env), the CLI refused to delete the variable until I approved it myself, even with `--yes`. It slowed me down, but I think it's the right default.
 
+**What the Agents Taught Me**
+
+Some moments changed what I let the agents do on their own, what context they get, and how their work gets checked:
+
+- The Implementer once edited the Reproducer's test so that its own fix would pass. I expected it to change the code instead, so Wren now [compares that test byte for byte](https://github.com/kirupa/wren/blob/d435a6b4f26b30bf7a14f868f6378efba54c1df6/workflows/steps.ts#L264-L270), and a fix that touches it can't ship on its own.
+- The Reproducer kept reading source code when it should have been looking at the page. I gave it a [`look_at_page` tool](https://github.com/kirupa/wren/blob/d435a6b4f26b30bf7a14f868f6378efba54c1df6/workflows/steps.ts#L349-L359) that opens Klear in a real browser at any window size.
+- The chat kept researching when it should have handed the work off. Its search tools now [go away after four lookups](https://github.com/kirupa/wren/blob/d435a6b4f26b30bf7a14f868f6378efba54c1df6/agent/lib/wren.ts#L48), so it answers or starts the job.
+- My first context engine made the agents more expensive. The Implementer read the briefing and then searched as if it hadn't, so the briefing became an edit map with exact lines, and I [took six unused tools away from the Implementer](https://github.com/kirupa/wren/blob/d435a6b4f26b30bf7a14f868f6378efba54c1df6/workflows/agent-steps.ts#L138-L141).
+- A wrong detail in an issue ships as fast as a right one. My first draft of [issue #30](https://github.com/kirupa/klear/issues/30) named an example file that doesn't exist, and the Scout, the Implementer, and the Reviewer all trusted it, so it was live in under two minutes. Wren fixed it from [issue #31](https://github.com/kirupa/klear/issues/31) in 1 minute 42 seconds, and checking that every path a docs change names really exists is next on my list.
+- Evals caught what I didn't. Both reviewers rated a one-line `vercel.json` change as low risk, and the chat would have started a second fix for an issue that already had one waiting. The prompts now cover both cases, and 62 live eval cases run the real agents to keep it that way.
+
 ## Why Shouldn't Vercel Build This?
 
 There are good reasons to hold off, too:
@@ -122,3 +153,5 @@ There are good reasons to hold off, too:
 - The customization might not need its own screen at all. Most of what Wren's Settings tab changes could be one call to an AI agent. Someone could say "let UI changes wait for me, and allow up to 120 lines," and the agent would set the right parameters. That person never has to learn what a protected path or a Deployment Check is. They only need to know the rules they want.
 
 Even so, I still believe there is huge developer value in Vercel building this. GitHub and Linear see the issues, but Vercel is the one that builds, previews, tests, and deploys the code. That puts Vercel in the best spot to connect an issue to the exact deploy that fixed it, and to decide when a change is safe to go live without a person. Developers would get all of that from the platform they already deploy on, with nothing new to wire together.
+
+The full write-up, with a link to the code behind every claim, is [Wren: A Software Factory Built on Vercel](https://klear.kirupa.com/?read=wren).
