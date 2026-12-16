@@ -196,7 +196,16 @@ $asset = static fn (string $path): string => $assetBase === '' ? $path : "$asset
   </symbol>
 </svg>
 
-<script type="module" src="<?= htmlspecialchars($asset('app/main.js'), ENT_QUOTES) ?>"></script>
+<!-- Which app this page is. `?read=<name>` opens one of the documents in docs/
+     for reading (app/reader.js) instead of starting the editor, and the choice
+     is made before either loads, so a reader never evaluates a single editing,
+     storage or account module. Decided here rather than by the server because
+     the Vercel build is a static index.html with no server to ask. -->
+<script type="module">
+  import(new URLSearchParams(location.search).has('read')
+    ? './<?= htmlspecialchars($asset('app/reader.js'), ENT_QUOTES) ?>'
+    : './<?= htmlspecialchars($asset('app/main.js'), ENT_QUOTES) ?>');
+</script>
 <?php endif; ?>
 </body>
 </html>

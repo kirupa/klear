@@ -26,6 +26,7 @@ by PHP with nothing installed on the host but PHP itself.
 5. [The workspace](#5-the-workspace)
 6. [Welcome screen](#6-welcome-screen)
 7. [Document lifecycle](#7-document-lifecycle)
+7a. [Read-only documents](#7a-read-only-documents)
 8. [Editing modes](#8-editing-modes)
 9. [Markdown language support and formatting](#9-markdown-language-support-and-formatting)
 10. [Images and assets](#10-images-and-assets)
@@ -212,6 +213,43 @@ Two things to know before relying on it:
 | WD-10 | The status bar shows the document name, an "Edited" marker while dirty, and the result of the last save. |
 | WD-11 | A byte order mark present when the file was read is written back; one that was absent is never added. |
 | WD-12 | Undo (`⌘Z`) and Redo (`⇧⌘Z`) operate on the source text. Consecutive typing within 600 ms coalesces into one undo step, so undo moves in meaningful units. |
+
+---
+
+## 7a. Read-only documents
+
+Some documents ship with Klear itself, for people to read rather than edit:
+Markdown files in `Web/public/docs/`, opened by name.
+
+```
+https://klear.kirupa.com/?read=wren        →  docs/wren.md
+http://127.0.0.1:8000/?read=wren           →  the same file, from Web/serve.sh
+```
+
+Adding one is adding a file: drop `docs/<name>.md` in and link to
+`?read=<name>`. Nothing is registered anywhere, and the build copies the whole
+folder.
+
+| ID | Requirement |
+| --- | --- |
+| WO-1 | `?read=<name>` opens `docs/<name>.md` in read mode. `docs/` is served as plain files by every host: Vercel (it is in `build-static.mjs`'s `served` list) and PHP's built-in server. A shared-host install made by `deploy.sh` refuses every `.md` URL ([WS-8](#on-shared-hosting-where-you-cannot-move-the-document-root)), so read mode there shows *could not be found* until that rule makes an exception for `docs/`; klear.kirupa.com is served by Vercel and is unaffected. |
+| WO-2 | A name is `^[a-z0-9][a-z0-9-]*$` and nothing else, checked before anything is fetched, so `?read=` cannot spell a path outside `docs/`. A name that fails, a missing file, and a failed fetch each say so where the document would be, and never fall back to the editor. |
+| WO-3 | **Read mode is a separate entry point.** The loader at the end of `index.php` imports `app/reader.js` for `?read=` and `app/main.js` otherwise, so a reader never evaluates the editor's modules: no `EditorSurface` (nothing is contenteditable, so typing, paste, drop, cut, IME, undo and the formatting shortcuts have nothing to act on), no document model (nothing to save or autosave), and no `api.js`, storage, explorer, welcome screen, live updates or critique, so not one `api.php` request is made. Readers never sign in or choose storage. |
+| WO-4 | It looks like Klear because it is Klear's rendering: the same render model, renderer, stylesheet and themes. The chrome is one quiet bar with the document's title (its first `# ` heading, which is also the window title), a **Read only** badge and Customize Theme. |
+| WO-5 | Links are real `<a>` elements. Another site opens in a new tab with `rel="noopener"`; a link to `<name>.md` beside it opens that document in the reader; `#heading` scrolls to the heading anchored the way GitHub anchors it, and `?read=<name>#heading` lands there on load. `javascript:` and every scheme but `http(s):` and `mailto:` stay text. |
+| WO-6 | Pictures load from absolute `http(s)` URLs, inline `data:image/`, or relative to the document (so `docs/<name>.assets/` works). Sized `<img src width height alt>` tags render as they do in the editor, and every picture scales down to the column on a phone. |
+| WO-7 | Selecting and copying work. The plain text copied is the rendered text, because a reader is quoting rather than editing; the Markdown travels as `text/markdown` and an HTML copy keeps links and pictures. Select All selects the document, not the bar. |
+| WO-8 | Printing prints the document alone, in full, and in the theme's Light colours when Dark is on. |
+
+The reader is covered by `tests/read-mode.test.js` (names, links, pictures,
+anchors, titles) and three browser scenarios: `read-mode` (not editable by
+typing, shortcuts, paste or drop; copy; links; printing; no `api.php`),
+`read-mode-errors`, and `read-mode-phone` (a 6,000-word document with 25
+pictures at 390px wide).
+
+Not drawn, because the renderer does not support them in the editor either:
+tables (they show as their `|` source), `<https://…>` autolinks and bare
+URLs (plain text), and any HTML other than `<img>` and `<u>`.
 
 ---
 
@@ -863,6 +901,7 @@ Web/
 │   ├── index.php              The only page
 │   ├── api.php                The only endpoint
 │   ├── icon.svg
+│   ├── docs/                  Documents that open read-only at ?read=<name> (§7a)
 │   ├── hands.css              @font-face only; outside the versioned tree
 │   ├── fonts/                 The eight bundled hands, OFL and Apache
 │   ├── css/
@@ -878,7 +917,8 @@ Web/
 │   │   │   ├── formatting.js          ← MarkdownFormatting.swift
 │   │   │   ├── text-difference.js     ← TextDifference.swift
 │   │   │   ├── recent-documents.js    ← RecentDocumentsCatalog.swift
-│   │   │   └── saved-documents.js     Save-for-later list arithmetic
+│   │   │   ├── saved-documents.js     Save-for-later list arithmetic
+│   │   │   └── read-mode.js           Read mode: names, links, pictures, anchors
 │   │   ├── dom-text.js        Text ↔ DOM offset mapping
 │   │   ├── api.js             The storage contract; forwards to a backend
 │   │   ├── backends/
@@ -886,6 +926,7 @@ Web/
 │   │   │   └── firestore.js           Cloud: the same shapes out of Firestore
 │   │   ├── cloud/             Firebase: config, lazy SDK load, auth, store
 │   │   ├── live.js            What to do when the server says it changed
+│   │   ├── reader.js          Read mode's entry point, instead of main.js (§7a)
 │   │   ├── document.js        Document state, undo stack, autosave
 │   │   ├── ui/                Surfaces, renderers, explorer, toolbar, menus,
 │   │   │                      welcome, theme popover, dialogs, context menu,
@@ -1021,7 +1062,7 @@ Both the build and the tests require **Node 20 or newer**.
 | --- | --- |
 | WS-15 | The Vercel project's root directory is `Web`, and `Web/vercel.json` is the whole configuration: the build command, `dist` as the output, the `api.php` rewrite to `https://www.kirupa.com/humanish/api.php`, and a `noindex` header, because a workspace of drafts is not something to put in search results. |
 | WS-16 | `index.php` stays the one source for the page. `build-static.mjs` renders it to `index.html` by replacing each PHP expression with what it prints when there is no startup error and no versioned asset tree, and **fails on any PHP it does not recognise**, so a new expression in `index.php` stops the build rather than shipping as text. |
-| WS-17 | Only `app/`, `css/`, `fonts/`, `hands.css` and `icon.svg` are copied, as with WS-3: `tests/` and the PHP never reach Vercel. Vercel revalidates every file on each request (`max-age=0, must-revalidate`) and replaces the whole set per deploy, so the `v/<hash>/` tree of WS-9 is not needed there; `hands.css` still carries a content hash. |
+| WS-17 | Only `app/`, `css/`, `docs/` ([WO-1](#7a-read-only-documents)), `fonts/`, `hands.css` and `icon.svg` are copied, as with WS-3: `tests/` and the PHP never reach Vercel. Vercel revalidates every file on each request (`max-age=0, must-revalidate`) and replaces the whole set per deploy, so the `v/<hash>/` tree of WS-9 is not needed there; `hands.css` still carries a content hash. |
 | WS-18 | The PHP install is still the backend, so a change to `api.php` or `src/` is deployed with `deploy.sh` *before* the front end that depends on it goes to Vercel. The proxy changes nobody's access: [WS-6](#on-shared-hosting-where-you-cannot-move-the-document-root) applies at both addresses. |
 | WS-20 | Vercel CI runs three Turborepo tasks (`turbo.json`, `Web/package.json`) on every push: `test`, `build:static`, and `smoke`, which waits for the commit's own deployment and checks the page, its scripts, and `/version.json`. A Deployment Check holds each production deployment until Vercel CI passes, so a failing commit never replaces the live site. Each build writes `version.json` with the commit it was built from. |
 | WS-19 | When the cloud is switched back on ([§11b](#11b-cloud-storage-and-accounts)), `klear.kirupa.com` has to be added to Firebase Authentication's authorised domains, or sign-in fails with `auth/unauthorized-domain`. |

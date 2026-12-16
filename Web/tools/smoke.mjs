@@ -29,6 +29,7 @@ await check('/', (html) => {
   return html.includes('<?') ? 'the page still contains PHP' : '';
 });
 await check('/app/main.js', (js) => (js.includes('import') ? '' : 'main.js has no imports'));
+await check('/app/reader.js', (js) => (js.includes('import') ? '' : 'reader.js has no imports'));
 await check('/app/ui/welcome.js', (js) => (js.includes('MARK') ? '' : 'welcome.js has no MARK'));
 await check('/version.json', (text) => {
   const { commit } = JSON.parse(text);

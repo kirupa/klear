@@ -25,7 +25,9 @@ const output = join(web, 'dist');
 
 // What the page loads. index.php and api.php are PHP; tests/ is never deployed
 // (WS-3), and a file that is not listed here cannot reach the host by accident.
-const served = ['app', 'css', 'fonts', 'hands.css', 'icon.svg'];
+// docs/ holds the documents `?read=<name>` opens (WO-1): plain Markdown that
+// ships with the app, so reading one needs no account and no workspace.
+const served = ['app', 'css', 'docs', 'fonts', 'hands.css', 'icon.svg'];
 
 function replaceOnce(text, pattern, replacement, what) {
   const matches = text.match(new RegExp(pattern.source, pattern.flags.replace('g', '') + 'g'));

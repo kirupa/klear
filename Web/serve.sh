@@ -30,6 +30,7 @@ workspace="$(
 echo "Klear"
 echo "  editor     http://127.0.0.1:$port/"
 echo "  tests      http://127.0.0.1:$port/tests/"
+echo "  reader     http://127.0.0.1:$port/?read=<name>   (public/docs/<name>.md)"
 echo "  workspace  $workspace"
 echo
 

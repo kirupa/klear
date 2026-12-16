@@ -32,6 +32,7 @@ export const CORE_TEST_MODULES = [
   './typefaces.test.js',
   './text-scale.test.js',
   './selection-geometry.test.js',
+  './read-mode.test.js',
 ];
 
 /** Needs a real DOM, so these run only in the browser page. */
