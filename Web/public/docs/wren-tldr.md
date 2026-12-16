@@ -6,7 +6,9 @@ Wren is a small software factory I built on Vercel. Here it is, watching Klear's
 
 <img src="https://www.kirupa.com/temp/images/wren_live_watching.png?v=36fcd1cc94e8" alt="Wren's Live tab in a browser window at wren-three-plum.vercel.app, for kirupa/klear, with Auto-ship on. A pulsing blue dot sits above the heading Watching kirupa/klear for new issues, which says to open an issue on GitHub and it appears within a few seconds, then the agents take their turns from triage to a fix running in production, and each step shows what it did. Below a button, Open a new issue on GitHub, the policy line reads: triage on, auto-fix on for clear, low-risk issues, auto-ship on, up to 80 lines in 4 files at low risk, and Vercel CI gates production. Recent issues lists eight: #32, an alternate Paper background, shipped; #31, README names a browser scenario that doesn't exist, shipped; #30, say how to run one browser scenario, shipped; #22, Format menu runs off the bottom of a short window, needs you; and #20, #18, #16, and #13, all shipped." width="650" height="553">
 
-When someone files a GitHub issue, Wren's agents triage it, make the change, test it, and review it. A small change that's proven to work ships to production without me. Everything else comes to me with the evidence I need to decide. Wren looks after [Klear](https://klear.kirupa.com), the Markdown editor I write in, and it is also the editor you are reading this document in right now. The [full explainer](https://klear.kirupa.com/?read=wren) has all of the details.
+Wren is a control plane that gives someone (right now, just me) visibility into what my software factory is doing. One can see the current status of tasks, follow-up on items that require human input, customize settings, and chat with the "factory" directly from within Wren itself.
+
+What you are seeing is a live version of Wren that works on the codebase for [Klear](https://klear.kirupa.com/), the Markdown editor I write in. It is also the editor you are reading this document in right now.
 
 ## Why I Built It
 
