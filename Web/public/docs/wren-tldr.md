@@ -50,10 +50,6 @@ I pick the most lines and files, the highest risk the Reviewer may give, whether
 
 Klear's defaults are strict: low risk only, at most 80 lines in 4 files, no protected files, and all of the requirements turned on. This means that a bug fix also needs a test that failed before the fix and passes once the fix is in, unchanged.
 
-## Who Is It For?
-
-Wren is for a solo builder or a small team with a live product and a steady trickle of small issues, like copy fixes, docs, small bugs, and small UI changes. Big features, design taste, and anything a test can't check still go to a person.
-
 ## What Does the Data Say?
 
 The context engine cut the Implementer's tokens by **42%**. Across ten changes to Klear, each run four times with the engine and four times without it, the tokens went from 1.33 million to about 778,000, and the work took 12% less time. Here are the tokens the Implementer used on each change, averaged over the four runs:
