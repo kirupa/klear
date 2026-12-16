@@ -10,10 +10,6 @@ Wren is a control plane that gives someone (right now, just me) visibility into 
 
 What you are seeing is a live version of Wren that works on the codebase for [Klear](https://klear.kirupa.com/), the Markdown editor I write in. It is also the editor you are reading this document in right now.
 
-## Why I Built It
-
-A coding agent can write a fix in minutes, but getting that fix into production safely still takes a person. Somebody has to check that the agent understood the problem, see what it did, and decide whether it is safe to ship. I wanted agents that handle the easy changes from start to finish and only bring me the hard calls.
-
 ## What Problems Does It Solve?
 
 The first problem is that there is no **control plane**. Agent work arrives from a bunch of places, like GitHub issues, Linear tickets, a chat, or an error alert. There is no one place to set the rules, see which agent did what and what it cost, or step in when something goes wrong.
