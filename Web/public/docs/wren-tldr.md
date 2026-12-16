@@ -6,7 +6,7 @@ Wren is a small software factory I built on Vercel. Here it is, watching Klear's
 
 <img src="https://www.kirupa.com/temp/images/wren_live_watching.png?v=36fcd1cc94e8" alt="Wren's Live tab in a browser window at wren-three-plum.vercel.app, for kirupa/klear, with Auto-ship on. A pulsing blue dot sits above the heading Watching kirupa/klear for new issues, which says to open an issue on GitHub and it appears within a few seconds, then the agents take their turns from triage to a fix running in production, and each step shows what it did. Below a button, Open a new issue on GitHub, the policy line reads: triage on, auto-fix on for clear, low-risk issues, auto-ship on, up to 80 lines in 4 files at low risk, and Vercel CI gates production. Recent issues lists eight: #32, an alternate Paper background, shipped; #31, README names a browser scenario that doesn't exist, shipped; #30, say how to run one browser scenario, shipped; #22, Format menu runs off the bottom of a short window, needs you; and #20, #18, #16, and #13, all shipped." width="650" height="553">
 
-When someone files a GitHub issue, Wren's agents triage it, make the change, test it, and review it. A small, proven change ships to production without me, and everything else comes to me with the evidence I need to decide. Wren looks after [Klear](https://klear.kirupa.com), the Markdown editor I write in. The [full explainer](https://klear.kirupa.com/?read=wren) has the details.
+When someone files a GitHub issue, Wren's agents triage it, make the change, test it, and review it. A small, proven change ships to production without me, and everything else comes to me with the evidence I need to decide. Wren looks after [Klear](https://klear.kirupa.com), the Markdown editor I write in and the one you're reading this document in right now. The [full explainer](https://klear.kirupa.com/?read=wren) has the details.
 
 ## Why I Built It
 
@@ -24,7 +24,12 @@ A solo builder or small team with a live product and a steady trickle of small i
 
 ## What Does the Data Say?
 
-- **42% fewer tokens.** Across ten changes to Klear, run four times with the context engine and four without, the engine cut the Implementer's tokens from 1.33 million to about 778,000, and the work took 12% less time.
+**42% fewer tokens.** Across ten changes to Klear, run four times with the context engine and four without, the engine cut the Implementer's tokens from 1.33 million to about 778,000, and the work took 12% less time. Here are the tokens the Implementer used on each change, averaged over the four runs:
+
+<img src="https://www.kirupa.com/ai_fundamentals/images/wren_overview_context.png?v=2e5f5082cbec" alt="Ten changes to Klear, from a button rename to a focus mode, each run four times with the context engine off and four times with it on. Each row shows the mean tokens the Implementer used on its first pass, engine off in gray and engine on in blue, with the change on the right: Rename a button (copy), 12,716 off and 12,213 on; README shortcut table (docs), 44,228 off and 39,159 on; Accent welcome title (visual), 37,147 off and 16,087 on; Toolbar focus rings (visual, accessibility), 99,459 off and 63,652 on; Word Count dialog (feature), 135,051 off and 125,854 on; Accent block quotes (visual), 48,756 off and 19,389 on; Menu open animation (motion), 23,172 off and 24,376 on; Clear Formatting (logic, with a test), 235,154 off and 108,231 on; Compact toolbar (visual feature), 303,000 off and 184,884 on; Focus mode (feature, with a test), 392,264 off and 184,104 on. All ten together: 1,330,947 tokens off and 777,949 on, -42%. Each row's two bars share one scale." width="650" height="773">
+
+The other results look as follows:
+
 - **Live in under two minutes.** [Issue #30](https://github.com/kirupa/klear/issues/30) was picked up 8 seconds after I filed it and was live 1 minute 54 seconds later, using 45,500 tokens over 11 model calls.
 - **Unsafe changes stop.** Wren refused [a fix](https://github.com/kirupa/klear/pull/28) that passed Vercel CI, because it was 824 lines and edited the test that proves it.
 - **Bugs get proven.** On [issue #20](https://github.com/kirupa/klear/issues/20), the Reproducer's test failed on the bug, and the Reviewer caught a first fix that missed a case.

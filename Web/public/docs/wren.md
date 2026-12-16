@@ -20,7 +20,7 @@ Last is a clear rule for a **safe change**. Somebody has to write down which cha
 
 ## What Are We Building?
 
-To see how much of this we can fix, I built **Wren** on Vercel. Wren looks after **Klear**, the simple Markdown editor I use to write my content, and it tackles our three problems as follows:
+To see how much of this we can fix, I built **Wren** on Vercel. Wren looks after **Klear**, the simple Markdown editor I use to write my content (and the one you're reading this document in right now). It tackles our three problems as follows:
 
 <img src="https://www.kirupa.com/ai_fundamentals/images/wren_overview_answers.png?v=5fffd84e067a" alt="Three rows, each a problem on the left with an arrow to Wren's answer. 1, no control plane: a global control plane, with jobs from any source on Vercel Workflow, every agent's steps and tokens, and my decisions. 2, missing context: a context engine, with an index rebuilt on every commit, and a briefing before every model call. 3, no clear rule for a safe change: ship rules I can tune, covering lines, files, risk, UI changes, and protected paths, plus proof and Vercel CI." width="650" height="352">
 
