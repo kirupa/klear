@@ -4,6 +4,10 @@
 
 > **TL;DR:** Jump straight to the [Friction Log](#friction-log).
 
+Anybody with a good idea can build apps now. Vibe-coded apps aren't "bad" anymore. The models have gotten so much better that the right prompt, one that defines the goals and what a great solution looks like, is all that is needed. There's no need for technical knowledge or even nudges about internal details.
+
+In this world, for this sophisticated non-technical user, software factories need to work. They need to work intuitively at the level of abstraction the user is familiar with, and they need to run efficiently so they don't get in the way or become prohibitively costly when people are relying on their apps to just keep working.
+
 AI Software Factories are all the rage these days as timeless SDLC practices get supercharged with agents that run 24/7.
 
 What doesn't have an elegant solution yet is everything around those agents:
