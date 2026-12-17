@@ -13,8 +13,8 @@ Now, let's shift towards software factories for a moment. Shipping software has 
 What doesn't have an elegant solution yet is everything around those agents:
 
 - Your primary developer interface is your coding agent, like Claude, Codex, or Copilot. Behind the scenes, the source of truth for your app can be GitHub, Linear, or something custom that the agent built just for you. We need to ensure our software factory works in all of these situations. Today, there is no one place to see what each agent did and what it cost, or to step in when something goes sideways.
-- Our agents only see the code. The reasons behind it live in old pull requests, design systems, specs, and error reports, so the agents search a lot and still hand back changes that are only partly done.
-- Nobody has written down a clear rule for which changes are safe to ship without a person, so teams either review everything by hand or let changes through and hope the tests catch the rest.
+- You describe what you want in plain words, and you rarely look at the code yourself. The factory's agents, though, only see the code. The reasons behind it, like the goals you described, how the app should look and feel, and what broke last week, are scattered across old prompts, pull requests, design notes, and error reports. Without them, the agents spend a lot of tokens searching and still hand back changes that only partly do what you asked for.
+- You probably don't read diffs, so you can't be the one who checks every change. There's also no simple way to tell the factory which changes may ship on their own in terms you care about, like "docs fixes can go live, but anything that changes how the app looks waits for me." So you either approve every change without really reviewing it, or you let changes through and hope the tests catch the rest.
 
 I ran into these problems myself while working on my own software factory for [kirupa.com](https://www.kirupa.com), and Wren is how I solved them on Vercel's stack.
 
