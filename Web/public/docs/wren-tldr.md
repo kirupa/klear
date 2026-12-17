@@ -8,7 +8,7 @@ Anybody with a good idea can build apps now. Vibe-coded apps aren't "bad" anymor
 
 In this world, for this sophisticated non-technical user, software factories need to work. They need to work intuitively at the level of abstraction the user is familiar with, and they need to run efficiently so they don't get in the way or become prohibitively costly when people are relying on their apps to just keep working.
 
-AI Software Factories are all the rage these days as timeless SDLC practices get supercharged with agents that run 24/7.
+Now, let's shift towards software factories for a moment. Shipping software has always followed the same timeless steps: triage an issue, plan a change, write the code, test it, review it, and deploy it. Today, we can hand each of those steps to AI agents that run 24/7. A set of agents working together this way is what people call an AI software factory, and software factories are all the rage these days.
 
 What doesn't have an elegant solution yet is everything around those agents:
 
