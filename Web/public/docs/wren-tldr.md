@@ -32,7 +32,7 @@ Wren takes on each of those three gaps:
 
 ### Centralized Control Plane
 
-Wren puts all of the factory's work in one place. It works on jobs rather than on GitHub issues, so a request can come from a GitHub issue or Wren's chat today, and from Linear or another tracker later. Each job runs as a Vercel Workflow. The Live view follows a job from the issue all the way to production, and it shows which agent took each turn, the model it used, and the tokens it spent. Here is the record for [issue #13](https://wren-three-plum.vercel.app/?issue=13), which asked for one line in a README, condensed:
+Wren puts all of the factory's work in one place, and GitHub issues are the record of that work. Every change has an issue. When I ask Wren's chat for a change, the chat [files a GitHub issue for it first](https://github.com/kirupa/wren/blob/03b14dc49f42afc6ed8687ae8b8598aac4b7a2a9/lib/start.ts#L55-L98), and anything I tell Wren about an issue (a reply to triage, an approval, or something a chat conversation settled) gets posted on that issue. That way, GitHub keeps the whole conversation. Each change runs as a Vercel Workflow, and the Live view follows it from the issue all the way to production. It shows which agent took each turn, the model it used, and the tokens it spent. Here is the record for [issue #13](https://wren-three-plum.vercel.app/?issue=13), which asked for one line in a README, condensed:
 
 <img src="https://www.kirupa.com/ai_fundamentals/images/wren_overview_timeline.png?v=2d54eeb3e936" alt="A timeline for Klear issue #13. 12:11:43, the issue is filed, asking to add the Node version to the README. 12:12:32, Wren notices it, 49s later, on its schedule. 12:13:14, the Triager, Scout, and Reviewer have all taken a turn and commented. 12:13:15, the fix starts by itself: a minor, low-risk docs change. 12:26:38, the Reviewer asks for a fix: a missing blank line before a table. 12:28:43, the Reviewer approves, and all 508 tests pass. 12:28:45, the fix is pushed to main, and Fixes #13 closes the issue. 12:29:02, it's live on klear.kirupa.com after Vercel's production deploy. 12:30:05, the context engine is reindexed, so agents now see the change." width="650" height="529">
 
@@ -69,14 +69,14 @@ Wren has already refused to ship [a fix](https://github.com/kirupa/klear/pull/28
 
 ## What Did I Leave Out?
 
-I kept Wren to one repo and one kind of work, which is the steady trickle of small changes a test can check. Here is what I chose not to build:
+Wren does one kind of work for one repo. It handles the steady trickle of small changes that a test can check, like a docs fix or a small UI bug. To keep it to that, there are a few things I chose not to build:
 
-- Big features and design taste still go to a person, and Wren only helps by scoping them on the issue.
-- Wren looks after one repo, Klear, and it has one user. Anyone using it today acts as me.
-- Wren doesn't connect to Linear yet. It reads GitHub issues and its own chat, and Linear would be one more source.
-- There are no accounts or billing. Wren counts every agent's tokens, but nothing charges for them.
+- Wren doesn't build big features or make design calls. When an issue asks for one, Wren scopes it in a comment on the issue and leaves the decision to a person.
+- Wren looks after one repo, Klear, and it has one user, which is me. Anyone who uses Wren today is acting as me.
+- Wren works from GitHub issues, and when I ask its chat for a change, the chat files a GitHub issue first. Wren doesn't connect to Linear yet, and Linear would be one more place for issues to come from.
+- There are no accounts and no billing. Wren counts the tokens every agent uses, but nothing charges for them.
 
-If I had to cut Wren down to one piece, I'd keep the ship rules and the Live view. The ship rules decide what may go live without a person, and the Live view shows why.
+If I had to cut Wren down to just one piece, I would keep the ship rules and the Live view. The ship rules decide which changes can go live without a person looking at them, and the Live view shows why each change went the way it did.
 
 ## Why Should Vercel Build This?
 
@@ -126,7 +126,7 @@ Here are the spots where building Wren on Vercel made me happy (🟢), blocked m
 - 🔴 Wren can only build and test Klear's web app. Klear's repo also holds its macOS, Windows, and iOS apps, and checking those builds needs machines and simulators that I couldn't get on Vercel. It would be excellent if Vercel could validate non-web builds like these too.
 - 🔴 I wanted to run my GitHub Copilot subscription through Vercel's [AI Gateway](https://vercel.com/docs/ai-gateway), but that isn't possible today. The gateway works with API keys (either its own or ones I bring from a model provider), and a Copilot subscription doesn't come with one. So Wren runs the [Copilot SDK](https://github.com/microsoft/copilot-sdk) inside its own functions instead, and it [signs in with my GitHub token](https://github.com/kirupa/wren/blob/d435a6b4f26b30bf7a14f868f6378efba54c1df6/lib/copilot.ts#L25-L47).
 - ⚠️ Vercel doesn't have a control plane, a context engine, or rules for when a change may ship on its own. I ended up building all three into Wren, and [What Does Wren Do?](#what-does-wren-do) covers each of them.
-- ⚠️ The Reproducer's browser screenshots are stored in Wren's private [Blob](https://vercel.com/docs/vercel-blob) store. A private image won't load for anyone reading a GitHub issue, so for now, the screenshots only [show up on Wren's job cards](https://github.com/kirupa/wren/blob/d435a6b4f26b30bf7a14f868f6378efba54c1df6/workflows/steps.ts#L368-L381).
+- ⚠️ The Reproducer's browser screenshots are stored in Wren's private [Blob](https://vercel.com/docs/vercel-blob) store. A private image won't load for anyone reading a GitHub issue, so for now, the screenshots only [show up in Wren's Live view](https://github.com/kirupa/wren/blob/d435a6b4f26b30bf7a14f868f6378efba54c1df6/workflows/steps.ts#L368-L381).
 - ⚠️ Before I switched Wren over to the Copilot SDK, its agents ran their models through the AI Gateway. The gateway showed a $5 balance, so I expected the paid models to work. Halfway through a job, though, a paid model failed with "Free tier users do not have access to this model." I fell back to free models, and their rate limits are the reason our agents still have [step budgets](https://github.com/kirupa/wren/blob/d435a6b4f26b30bf7a14f868f6378efba54c1df6/workflows/agent-steps.ts#L187), lookup limits, and a [wrap-up turn](https://github.com/kirupa/wren/blob/d435a6b4f26b30bf7a14f868f6378efba54c1df6/lib/copilot.ts#L169-L176).
 - ⚠️ Vercel CI expects a monorepo, and Klear is a single package. To get CI's tasks running, I added a [Turborepo workspace](https://github.com/kirupa/klear/blob/4c31de117e63f520ae2483399bf6817e0e6ba3eb/turbo.json) and moved the project's root directory.
 - ⚠️ Inside Vercel CI, our smoke test kept failing with certificate errors. It started passing once I [pointed Node at CI's certificate file](https://github.com/kirupa/klear/blob/4c31de117e63f520ae2483399bf6817e0e6ba3eb/Web/package.json#L8) through `NODE_EXTRA_CA_CERTS`.
