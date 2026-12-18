@@ -150,6 +150,10 @@ body {
   flex: 0 0 auto;
   background: var(--me-page-background);
   user-select: none;
+  /* Own stacking context above the floating explorer (40) and its gripper (41),
+     so the dropdowns open over it. */
+  position: relative;
+  z-index: 50;
 }
 
 .me-menubar__title {
