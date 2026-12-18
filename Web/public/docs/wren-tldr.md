@@ -48,6 +48,11 @@ Wren is a control plane that gives someone (right now, just me) visibility into 
 
 What you are seeing is a live version of Wren that works on the codebase for [Klear](https://klear.kirupa.com/), the Markdown editor I write in. It is also the editor you are reading this document in right now.
 
+So far, Wren has fixed and shipped 10 of Klear's issues, from small README updates to a new Paper background and brighter link colors in dark mode. Here is roughly what those 10 fixes cost:
+
+- **AI tokens:** about 4.5 million tokens in all. The first four fixes ran on free models through the AI Gateway, and they account for about 3.5 million of those tokens. The last six used about 1 million tokens on Copilot models like Claude Sonnet 5.5 and GPT-6.2 Sol, which my Copilot subscription already covers. If I paid Claude Sonnet-class API prices for them instead, they would come to roughly $1.34.
+- **Vercel:** about $14 since I started on December 12 ($12.14 for Wren and $1.61 for Klear, from my [Vercel usage page](https://vercel.com/kirupas-projects/~/usage)). That number also includes my own builds and all of the eval runs, so the 10 fixes cost a good bit less than that. The biggest line item is Sandbox memory ($4.92), which is where each fix gets its own private copy of Klear to work in.
+
 Wren is for a solo builder or a small team with a live product and a steady trickle of small issues, like copy fixes, docs updates, little bugs, and UI tweaks. Klear existed before this project, and Wren is the new part I built for this exercise.
 
 ## What Does Wren Do?
