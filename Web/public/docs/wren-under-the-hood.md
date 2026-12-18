@@ -2,11 +2,17 @@
 
 *17 December 2026*
 
-When someone reports a bug in Klear, a bunch of things are going to happen before our fix appears on klear.kirupa.com. The work gets passed from one helper to the next, and most of those helpers live on Vercel or GitHub.
+Anybody with a good idea can build an app now. On December 15, Addy Osmani [built a 3D snowboarding game from a single prompt](https://x.com/addyosmani/status/2132737146096353512), with music, sound effects, a trailer, and a version that runs on his phone. That prompt didn't mention a game engine or a line of code. It described the game he wanted and how good it had to be.
+
+The people building this way spend their day inside a coding agent, like Claude, Codex, or Copilot. They don't read diffs, and they don't think in pipelines. Once their app is live and the bug reports start coming in, they need help that talks to them in terms they already use: what broke, how it got fixed, whether the fix is safe to ship, and what it cost.
+
+Agents that triage issues, fix them, test the fixes, and ship them around the clock can do that work. A set of agents working together like that is what people call an AI software factory. Today, though, setting one up and keeping an eye on it takes an engineer. Wren is my attempt at a software factory that someone non-technical can run.
+
+Wren looks after Klear, the Markdown editor I write in, and it's the app you're reading this in right now. When someone reports a bug in Klear, a bunch of things are going to happen before our fix appears on klear.kirupa.com. The work gets passed from one helper to the next, and most of those helpers live on Vercel or GitHub.
 
 In this document, we are going to follow one bug report all the way through. We will describe each helper in plain words first, and then we will look at its real name. 
 
-Every time our bug report moves to a different service, there is a link to the exact code that makes the move, so you can check that each step happens the way we say it does. If you want the *why* behind Wren, the [TL;DR](?read=wren-tldr) covers that. This is the *how*.
+Every time our bug report moves to a different service, there is a link to the exact code that makes the move, so you can check that each step happens the way we say it does. If you want more of the *why* behind Wren, the [TL;DR](?read=wren-tldr) covers that. This is the *how*.
 
 Onwards!
 
