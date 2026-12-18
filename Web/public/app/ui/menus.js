@@ -334,7 +334,7 @@ function menuDefinitions(commands, state) {
 			],
 		},
 		{
-			title: 'Veiw',
+			title: 'View',
 			items: [
 				{
 					title: 'Show File Explorer',
