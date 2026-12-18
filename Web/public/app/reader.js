@@ -27,6 +27,7 @@ import {
   linkTarget,
   requestedDocument,
 } from './core/read-mode.js';
+import { fileBug } from './ui/bug-report.js';
 import { selectionRange, textOfBlock } from './dom-text.js';
 import { renderInto } from './ui/renderer.js';
 import { openThemePopover, theme } from './ui/theme.js';
@@ -103,7 +104,15 @@ function buildBar() {
   themeButton.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true">${ICONS.theme}</svg>`;
   themeButton.addEventListener('click', () => openThemePopover(themeButton));
 
-  root.append(brand, title, badge, themeButton);
+  const bugButton = document.createElement('button');
+  bugButton.type = 'button';
+  bugButton.className = 'me-tool';
+  bugButton.title = 'File a Bug…';
+  bugButton.setAttribute('aria-label', 'File a Bug…');
+  bugButton.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true">${ICONS.bug}</svg>`;
+  bugButton.addEventListener('click', () => fileBug({ mode: 'read', readName: requestedDocument(location.search)?.name ?? '' }));
+
+  root.append(brand, title, badge, bugButton, themeButton);
   return { root, title, badge };
 }
 

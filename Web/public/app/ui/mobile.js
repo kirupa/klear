@@ -248,6 +248,7 @@ export function buildMobileUI({ root, topBar, formatBar, commands, state }) {
       { label: 'New Document', icon: 'newDocument', action: () => commands.newDocument() },
       { label: 'Save', icon: 'save', action: () => commands.save() },
       { separator: true },
+      { label: 'File a Bug…', icon: 'bug', action: () => commands.fileBug() },
       { label: 'Desktop Layout', icon: 'desktop', action: () => commands.setMobileLayout(false) },
     ]);
   });

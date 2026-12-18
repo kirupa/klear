@@ -1302,6 +1302,26 @@ body {
 .me-alert__field { width: 100%; font: inherit; padding: 7px 9px; margin-bottom: 16px; border-radius: 6px; border: 1px solid var(--me-separator); background: var(--me-page-background); color: inherit; }
 .me-alert__field:focus { outline: 2px solid var(--me-accent); outline-offset: -1px; }
 .me-alert__buttons { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* File a Bug (WF-*): a wider dialog, because a description needs room. */
+.me-alert.me-bug { width: 480px; }
+.me-bug__label { display: block; font-size: 12px; font-weight: 600; margin: 0 0 5px; }
+.me-alert__field--area { min-height: 120px; resize: vertical; line-height: 1.45; }
+.me-bug__problem { color: #d1453b; margin: -6px 0 14px; }
+.me-bug__problem[hidden] { display: none; }
+.me-bug a { color: var(--me-accent); }
+
+.me-statusbar__bug {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 2px 4px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.me-statusbar__bug:hover { background: color-mix(in srgb, var(--me-separator) 35%, transparent); }
+.me-statusbar__bug:focus-visible { outline: 2px solid var(--me-accent); outline-offset: 1px; }
 .me-alert__buttons .me-button { text-align: center; }
 
 /* -------------------------------------------------------------- startup error */

@@ -371,5 +371,9 @@ function menuDefinitions(commands, state) {
 				{ title: 'Customize Theme…', action: () => commands.customizeTheme() },
 			],
 		},
+		{
+			title: 'Help',
+			items: [{ title: 'File a Bug…', action: () => commands.fileBug() }],
+		},
 	];
 }

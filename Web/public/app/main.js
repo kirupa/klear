@@ -55,6 +55,7 @@ import {
 } from './ui/dialogs.js';
 import { theme, openThemePopover } from './ui/theme.js';
 import { CritiqueRail } from './ui/critique.js';
+import { fileBug } from './ui/bug-report.js';
 import {
   clearCritiqueHighlights,
   paintCritiqueHighlights,
@@ -428,6 +429,9 @@ const commands = {
     // The filled bookmark is the confirmation; mobile has no status bar.
     mobileUI.refresh();
   },
+  fileBug() {
+    return fileBug({ mode: 'edit' });
+  },
   customizeTheme(anchor) {
     openThemePopover(anchor ?? element('toolbar').querySelector('.me-tool-group:last-child button'), () => {
       // Re-rendering picks up theme-dependent inline styles in one pass.
@@ -460,6 +464,17 @@ const critique = new CritiqueRail({
 });
 
 const toolbar = buildToolbar(element('toolbar'), commands);
+
+// File a Bug sits in the status bar too, where it's always in sight but out of
+// the way of writing. The Help menu and the mobile More sheet have it as well.
+{
+  const bugButton = document.createElement('button');
+  bugButton.type = 'button';
+  bugButton.className = 'me-statusbar__bug';
+  bugButton.textContent = 'File a Bug';
+  bugButton.addEventListener('click', () => commands.fileBug());
+  element('statusbar').append(bugButton);
+}
 buildMenus(element('menubar'), commands, {
   canUndo: () => model.canUndo,
   canRedo: () => model.canRedo,

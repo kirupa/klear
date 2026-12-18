@@ -34,6 +34,7 @@ by PHP with nothing installed on the host but PHP itself.
 11a. [Managing files and folders](#11a-managing-files-and-folders)
 11b. [Cloud storage and accounts](#11b-cloud-storage-and-accounts)
 11c. [AI assisted critique](#11c-ai-assisted-critique)
+11d. [File a Bug](#11d-file-a-bug)
 12. [Themes, typography, and layout](#12-themes-typography-and-layout)
 13. [Keyboard shortcut reference](#13-keyboard-shortcut-reference)
 14. [Architecture](#14-architecture)
@@ -769,6 +770,24 @@ failure is quiet, it is somebody else's, and nobody notices until the bill.
 
 ---
 
+## 11d. File a Bug
+
+Anyone using Klear can report a bug without signing in. The report is a title
+and a description, and it becomes an issue on Klear's public GitHub repo,
+where Wren, Klear's software factory, picks it up like any other issue.
+
+| ID | Requirement |
+| --- | --- |
+| WF-1 | **File a Bug** is in the status bar, in a **Help** menu, in the mobile **More** sheet, and in the reader's bar, so it is reachable from every layout, including `?read=`. |
+| WF-2 | The dialog asks for a title (4 to 120 characters, one line) and a description (10 to 5,000 characters, line breaks kept), and says the report is public. `core/bug-report.js` holds those rules, and the dialog and the server both use it. |
+| WF-3 | On Vercel, `POST /api/file-bug` (`Web/api/file-bug.mjs`, a Vercel Function) files the issue to `kirupa/klear` with the label `from-klear`. The GitHub token is `KLEAR_GITHUB_TOKEN`, a Vercel environment variable the browser never sees; it needs only **Issues: write** on that repo. |
+| WF-4 | The function accepts only a same-site JSON post under 20 KB, drops anything that fills the hidden `website` field (a bot trap), and holds one address to 5 reports an hour and all addresses together to 60, per instance. |
+| WF-5 | A report is filed under Klear's account on behalf of someone anonymous, so every `@` before a name gets a zero-width space and can't notify anyone. |
+| WF-6 | The issue ends with where it came from: the editor, or the name of the shipped document being read, plus the window size, the browser, and the build. An author's own document name or path is never sent. |
+| WF-7 | When filing fails, the dialog says why and offers GitHub's own new-issue form, already filled in. The PHP install has no function behind `/api/file-bug`, so there the dialog offers that link straight away. Errors are 4xx, never 5xx, for the reason in [WA-13](#11c-ai-assisted-critique). |
+
+---
+
 ## 12. Themes, typography, and layout
 
 | ID | Requirement |
@@ -1115,6 +1134,7 @@ Both the build and the tests require **Node 20 or newer**.
 
 | Change | What shipped |
 | --- | --- |
+| File a Bug | Anyone can file a bug from Klear without signing in: a title and a description, filed as a GitHub issue on `kirupa/klear` by a Vercel Function that holds the token ([§11d](#11d-file-a-bug)). It's in the status bar, a new Help menu, the mobile More sheet, and the reader's bar. `Web/package.json` is now `"type": "module"`, so the function and the browser share one module for the rules. |
 | Klear | The editor is now called **Klear**, and the browser build is published on Vercel at <https://klear.kirupa.com/>. Vercel serves the page and its assets, built from `index.php` by `Web/tools/build-static.mjs`, and proxies `api.php` to the existing PHP install, so documents, critiques and settings are unchanged. The repository is now <https://github.com/kirupa/klear>. See [WS-15 to WS-19](#on-vercel-at-klearkirupacom). |
 | Humanish | The editor is now called **Humanish**, and the published build lives at <https://www.kirupa.com/humanish/> (`public_html/humanish`), with <https://www.kirupa.com/markdown/> redirecting cleanly via HTTP 301. |
 | Joining a line leaves its markers hidden | Pressing ⌫ on the blank line between a block quote and the paragraph under it wrote `## ` into the quote, as text: the blank line was an empty heading, and the edit removed only the line break in front of its hidden marker. Reported on the Mac; this build mapped edits the same way and had the same fault, and cutting a whole heading line left its `## ` on the line below here too. Removing a line break now takes the heading or quote marker of the line it joins, and deleting whole lines takes their own, by a port of the Mac's rule that a new contract fixture holds the two to ([WE-18](#82-the-rendered-view)). The surface now places an edit at the caret whichever way it reads one, as it already did when reading the whole surface, because a diff alone cannot tell ⌫ on a blank line from ⌫ at the start of the line below, and only the caret says which line the writer meant. 18 new tests; 508 pass in Node and 523 in the browser. |

@@ -35,6 +35,10 @@ export const ICONS = {
   critique:
     '<path d="M12.6 2.4a1.45 1.45 0 0 1 0 2.1L6 11.1l-2.8.8.8-2.8 6.6-6.6a1.45 1.45 0 0 1 2 0z"/><path d="M2.6 14h10.8" opacity="0.45"/>',
 
+  // A beetle seen from above: legs, a split shell, two feelers.
+  bug:
+    '<path d="M5.6 4.6a2.4 2.4 0 0 1 4.8 0"/><rect x="4.6" y="4.9" width="6.8" height="8.6" rx="3.4"/><path d="M8 6.6v6.8M2.4 8.6h2.2M11.4 8.6h2.2M2.8 12.6l1.9-1.1M13.2 12.6l-1.9-1.1M2.8 5.2l1.9 1.1M13.2 5.2l-1.9 1.1M6.6 2.9 5.8 1.8M9.4 2.9l.8-1.1"/>',
+
   sidebar:
     '<rect x="1.1" y="2.9" width="13.8" height="10.2" rx="1.9"/><path d="M6.1 2.9v10.2"/>',
 };
