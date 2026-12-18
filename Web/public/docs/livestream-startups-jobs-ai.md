@@ -6,16 +6,15 @@
 
 ## The Prompt
 
-> **Prompt**
-> I'm doing an hour-long livestream with Daniil Andreev on 18 December 2026 at 10:30am PT ([announcement](https://x.com/kirupa/status/2133755496003952980)). We'll talk about startups, the job market, and AI, and the audience is students, job seekers, and anyone thinking about a startup in 2027.
->
-> Based on what I've already written on kirupa.com, in my kirupa.chat newsletter, and on my podcast, what are the major points I should highlight? Build the list around these beliefs of mine:
->
-> 1. College doesn't make sense anymore, especially for engineering. It isn't worth the price or the years it takes.
-> 2. Product Builders are the future.
-> 3. Product teams led by operator-type PMs (who are really TPMs in disguise) will struggle, because AI is handling more of the execution, and taste and judgment are becoming the main signals for success.
->
-> Write it in KONVO, publish it as a document I can open in Klear, start with this prompt, and then give me your guidance.
+I'm doing an hour-long livestream with Daniil Andreev on 18 December 2026 at 10:30am PT ([announcement](https://x.com/kirupa/status/2133755496003952980)). We'll talk about startups, the job market, and AI, and the audience is students, job seekers, and anyone thinking about a startup in 2027.
+
+Based on what I've already written on kirupa.com, in my kirupa.chat newsletter, and on my podcast, what are the major points I should highlight? Build the list around these beliefs of mine:
+
+1. College doesn't make sense anymore, especially for engineering. It isn't worth the price or the years it takes.
+2. Product Builders are the future.
+3. Product teams led by operator-type PMs (who are really TPMs in disguise) will struggle, because AI is handling more of the execution, and taste and judgment are becoming the main signals for success.
+
+Write it in KONVO, publish it as a document I can open in Klear, start with this prompt, and then give me your guidance.
 
 ## One Thing to Address Up Front
 
