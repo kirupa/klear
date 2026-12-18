@@ -6,6 +6,26 @@
 
 Anybody with a good idea can build apps now. Vibe-coded apps aren't "bad" anymore. The models have gotten so much better that the right prompt, one that defines the goals and what a great solution looks like, is all that is needed. There's no need for technical knowledge or even nudges about internal details.
 
+> **Example: Shred the Halls**
+> Addy Osmani recently built [Shred the Halls](https://x.com/addyosmani/status/2132737146096353512), a 3D Christmas snowboarding game, with Claude Code. Here is the prompt he gave it:
+>
+> ```
+> Build a 3D Christmas snowboarding game where I can ride as Clawd.
+> Start on a sunny summit and finish in a village under the northern
+> lights. Carving should feel fast and big jumps should feel huge. It
+> has to work on my phone. Play it yourself, then cut me a trailer.
+>
+> Keep in mind that I need this to have an incredibly high bar for
+> detail and quality. I want the sound effects and the music to be
+> amazing.
+> ```
+>
+> There's nothing in that prompt about game engines, 3D math, or how to make a game run well on a phone. Addy described the game he wanted and how good it had to be. Below are the start and the finish of what he got back, taken from the trailer Claude made for him ([image source](https://x.com/addyosmani/status/2132737146096353512)):
+>
+> <img src="images/shred-the-halls.jpg?v=6c1c7093aa" alt="Two frames from the Shred the Halls trailer. In the top frame, Clawd, a blocky orange character in a Santa hat, snowboards down a sunny, snowy slope with jagged mountains, pine trees, and a cable car behind him. In the bottom frame, it is night, the northern lights glow green and purple over the mountains, and Clawd rides into a village of wooden chalets strung with Christmas lights, toward a glowing star." width="650" height="555">
+>
+> Clawd starts on a sunny summit and finishes in a village under the northern lights, just like the prompt asked. Claude even played its own game to check it, and it made 36 runs down the mountain for Addy's writeup. This is what I mean when I say the old way of building software has changed.
+
 In this world, for this sophisticated non-technical user, software factories need to work. They need to work intuitively at the level of abstraction the user is familiar with, and they need to run efficiently so they don't get in the way or become prohibitively costly when people are relying on their apps to just keep working.
 
 Now, let's shift towards software factories for a moment. Shipping software has always followed the same timeless steps: triage an issue, plan a change, write the code, test it, review it, and deploy it. Today, we can hand each of those steps to AI agents that run 24/7. A set of agents working together this way is what people call an AI software factory, and software factories are all the rage these days.
