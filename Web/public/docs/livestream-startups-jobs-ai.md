@@ -122,4 +122,51 @@ If you want a list to close the stream with, these come straight from your writi
 
 **"Don't I need the fundamentals to supervise AI?"** Yes, and you've written exactly that. You can learn them by building things, with AI giving you hints along the way, without paying for four years of school.
 
+## Note: The Case for Staying in College
+
+On the morning of the stream, Konstantine Buhler posted on LinkedIn that "Dropping out of college because of AI is a mistake" ([post](https://lnkd.in/p/gRvMgVEy)). It had 56 comments, and LinkedIn showed 10 of them without signing in. Someone in the chat may bring up the same arguments, so here they are.
+
+### What the Post and Comments Say
+
+Here are the reasons to go to college (and stay), paraphrased:
+
+- **Konstantine Buhler (the post):** There's no rush to drop out. The AI shift will run for decades, so a two-year head start barely matters over a 60-year career.
+- **Konstantine Buhler (the post):** Get to know smart peers. They're the people you'll learn from and build with for decades.
+- **Konstantine Buhler (the post):** Learn a wide range of ideas. Take the humanities and the classics as seriously as computer science.
+- **Konstantine Buhler (his own comment):** Get to know your professors. Many of them want to mentor students, and they can teach you how to keep learning for life.
+- **Hema Raghavan:** Foundational classes train the brain while it's still developing in the early 20s. People with early math and physics training adapt well later, because the training matters more than the facts.
+- **Carl Seidman:** AI levels the field, so being good with AI tools won't stay rare. People who hand their own development to AI turn into commodities that AI or cheaper workers can replace. Students should double down on their education and not leave school to cash in on a short-term gap.
+- **Felix Cheng:** People overestimate a new technology in the short run and underestimate it in the long run. The social side of school matters even more now.
+- **Matthew Strozier:** Linked a WSJ story headlined "Experienced Founders, Not College Dropouts, Dominate Billion-Dollar Startups." (It's paywalled, so I only checked the headline.)
+- **Christina Antonie Reh:** AI doesn't teach critical thinking, strong foundations, or storytelling.
+- **Nihal Kurth:** Use school to experiment with anything you like, because it's the best playground there is.
+
+The other visible comments (Olaoluwa Oguneye, Gabriel Hubert, and Zachary DeWitt) just agreed with the post.
+
+What's noteworthy is that Buhler agrees with half of your argument. He writes that "the vanilla skills of university are no longer relevant," and that learning to implement code is a path AI "has already made almost obsolete." His case for college is about people and breadth, and he doesn't make it about skills.
+
+### Where They Are Right
+
+Agree with these out loud:
+
+- Using AI to skip the learning really does hurt. Seidman's point matches your *Learning with AI* research, where students who used AI for answers scored 48% higher in practice and 17% lower on the exam once the AI was gone.
+- Peers and mentors matter a lot. Your own path went through your forum friends and the people you worked with.
+- Dropping out out of fear of missing the AI window is a bad reason. If the shift really does run for decades, nobody has to panic.
+
+### What They Don't Address
+
+- **Price.** All of the comments explain what college offers, and none of them asks whether it's worth four years and today's tuition. Your point was never that college has no value. Your point is that the value no longer matches the cost, especially for engineering.
+- **Whether you need a degree to get these benefits.** Peers, mentors, a broad education, and hard math practice are all available through communities, open source, jobs, and building in public. You learned web development on the forums, and your CS classes didn't teach you that.
+- **The Stanford example.** Peers and access to professors are strongest at elite schools. Most students pay a lot for a much smaller version of that network, so judging college by Stanford is a kind of survivorship bias.
+- **The time argument cutting both ways.** If two years barely matters over a 60-year career, then skipping college barely matters either. The difference is that the college years come with tuition and lost earnings.
+- **The WSJ headline.** It says experience is what wins, and a degree doesn't give anyone experience. Building real things for real users does.
+
+### How to Answer It on the Stream
+
+1. Start by agreeing with the strongest point: don't drop out out of fear of missing out, and don't let AI do your learning for you.
+2. Then point out what nobody addressed. All of these arguments explain what college gives you, and none of them explains why it should cost this much or take four years.
+3. Finish with advice that fits the person. If you're deciding whether to enroll in engineering, don't treat a degree at today's prices as the default. If you're already enrolled, the tuition you've paid is a sunk cost, so compare only what's left against what you'll actually use. A student with one year left at in-state tuition, plus good peers and mentors, may be right to stay.
+
+That last point keeps your position from sounding like "never go to college," and it lets you agree with Buhler where he's right.
+
 Good luck on the stream! 🍊
