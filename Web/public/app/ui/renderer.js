@@ -244,6 +244,8 @@ function buildBlock(model, index, resolveImage) {
       model.blockRenderedStart(at) < maxRange(codeSpan.renderedRange);
     if (!inSameFence(index - 1)) block.classList.add('me-code-block--first');
     if (!inSameFence(index + 1)) block.classList.add('me-code-block--last');
+    // A fence inside a quote keeps the quote's bar beside its code.
+    if (covering.some((span) => span.style.kind === 'quote')) block.classList.add('me-quote-code');
   }
 
   appendInlineContent(block, model.blockText(index), start, end, spans, resolveImage);

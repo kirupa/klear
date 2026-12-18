@@ -67,7 +67,7 @@ class LineRender {
 function sameFence(a, b) {
     if (a === b) return true;
     if (a === null || b === null) return false;
-    return a.marker === b.marker && a.language === b.language;
+    return a.marker === b.marker && a.language === b.language && Boolean(a.quoted) === Boolean(b.quoted);
 }
 
 /** Index of the last entry in the sorted `starts` that is <= `value`. */
@@ -1132,22 +1132,26 @@ class Parser {
         const line         = source.slice(lineStart, contentsEnd);
 
         if (codeFence !== null) {
-            if (isClosingFence(line, codeFence)) {
+            // A fence opened inside a quote hides each line's `>` marker, so
+            // `> ```` … `> ```` reads as code inside the quote.
+            const marker = codeFence.quoted ? quoteMarkerLength(line) : 0;
+            if (isClosingFence(line.slice(marker), codeFence)) {
                 this._builder.advanceSource(lineEnd);
                 return { fence: null, opened: false, closed: true };
             }
+            const codeRange = makeRange(contentRange.location + marker, contentRange.length - marker);
+            this._builder.advanceSource(codeRange.location);
             const renderedStart = this._builder.length;
-            this._builder.appendSource(contentRange);
+            this._builder.appendSource(codeRange);
             this._builder.appendSource(newlineRange);
-            this._builder.addSpan(
-                codeBlock(codeFence.language),
-                makeRange(renderedStart, this._builder.length - renderedStart),
-                makeRange(contentRange.location, lineEnd - contentRange.location),
-            );
+            const renderedRange = makeRange(renderedStart, this._builder.length - renderedStart);
+            const sourceRange = makeRange(contentRange.location, lineEnd - contentRange.location);
+            this._builder.addSpan(codeBlock(codeFence.language), renderedRange, sourceRange);
+            if (codeFence.quoted) this._builder.addSpan(quote, renderedRange, sourceRange, marker > 0);
             return { fence: codeFence, opened: false, closed: false };
         }
 
-        const fence = openingFence(line);
+        const fence = openingFence(line) ?? quotedOpeningFence(line);
         if (fence !== null) {
             this._builder.advanceSource(lineEnd);
             return { fence, opened: true, closed: false };
@@ -1584,6 +1588,20 @@ function openingFence(line) {
     // A backtick fence whose info string contains a backtick cannot be opened.
     if (markerChar === '`' && lang.includes('`')) return null;
     return { marker, language: lang || null };
+}
+
+/** The length of a line's `>` quote marker, or 0 when it has none. */
+function quoteMarkerLength(line) {
+    const match = QUOTE_RE.exec(line);
+    return match === null ? 0 : match[1].length;
+}
+
+/** A fence opened on a quoted line, like `> ```js`, which stays inside the quote. */
+function quotedOpeningFence(line) {
+    const marker = quoteMarkerLength(line);
+    if (marker === 0) return null;
+    const fence = openingFence(line.slice(marker));
+    return fence === null ? null : { ...fence, quoted: true };
 }
 
 function isClosingFence(line, fence) {

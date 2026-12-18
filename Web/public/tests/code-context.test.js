@@ -114,13 +114,20 @@ suite('Formatting inside code and quotes', () => {
     );
   });
 
-  test('a fence written inside a quote is a quote, not a fence', () => {
-    // "> ```" is not a fence: a fence has to start its own line.
-    const text = '> ```\n> still quoted\n';
-    const selection = rangeOf(text, 'still');
-    expect(codeContextIn(selection, text).kind === CodeContextKind.prose, 'a quote became code');
+  test('a fence written inside a quote is code inside the quote', () => {
+    // As CommonMark and GitHub read it: "> ```" opens a fence that stays in
+    // the quote, and every "> " line until "> ```" is code.
+    const text = '> Here is the prompt:\n>\n> ```\n> make it **huge**\n> ```\n>\n> still quoted\n';
+    const code = rangeOf(text, 'make it');
+    expect(isCodeContext(codeContextIn(code, text)), 'a fence in a quote is not code');
+    expect(toggleInline(InlineStyle.bold, text, code).text === text, 'bold wrote into the quoted code');
+    const rendered = renderMarkdown(text).text;
+    expect(rendered.includes('make it **huge**'), 'the code lost its literal markers');
+    expect(!rendered.includes('> make it') && !rendered.includes('```'), 'the quote markers or fences showed');
+    const prose = rangeOf(text, 'still');
+    expect(codeContextIn(prose, text).kind === CodeContextKind.prose, 'the quote after the fence became code');
     expect(
-      toggleInline(InlineStyle.bold, text, selection).text === '> ```\n> **still** quoted\n',
+      toggleInline(InlineStyle.bold, text, prose).text === text.replace('still quoted', '**still** quoted'),
       'bold was refused in a quote'
     );
   });
