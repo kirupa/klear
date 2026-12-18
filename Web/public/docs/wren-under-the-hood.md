@@ -135,6 +135,29 @@ Two more things happen outside of our box. The Reviewer makes [one more Copilot 
 
 For a bug, Wren will also [check that our test files are byte-for-byte the same as before](https://github.com/kirupa/wren/blob/bc2ed581eff9bef3547e151d9b70d19576d73376/workflows/steps.ts#L254) and that our test passes now. This rule is here because the Implementer once edited our test to make its own fix pass!
 
+### Is This the Same Copilot as the Desktop App?
+
+Our Implementer writes real code, so a fair question is whether it is the same Copilot I use in the GitHub Copilot desktop app. The answer is yes and no. The part that does the thinking is the same, and the part that touches files is different. That difference is what lets our fixes happen in the cloud. Here is how the two line up:
+
+<img src="images/hood-sdk.png?v=812464da27" alt="A blue card across the top: the same Copilot runtime, which talks to the models, runs the back-and-forth with tools, and reports the tokens (Copilot CLI runtime). Two arrows lead down to two cards. On the left, the Copilot desktop app: Copilot's own tools edit files and run commands on my Mac (Copilot CLI sessions). On the right, Wren: Copilot gets only Wren's tools, and they run in a Vercel Sandbox (mode empty)." width="650" height="396">
+
+Let's start at the top of our picture. The desktop app runs a Copilot CLI session for each task, and the [Copilot SDK](https://github.com/microsoft/copilot-sdk) ships that same Copilot CLI runtime as a library. The runtime is what makes an agent an agent. It sends our prompt to a model, reads the reply, runs whatever tool the model asks for, sends the result back, and keeps going until the model says it is done. Wren [loads the runtime right inside its Vercel Function](https://github.com/kirupa/wren/blob/bc2ed581eff9bef3547e151d9b70d19576d73376/lib/copilot.ts#L36), so there is no separate program to install or keep running.
+
+Now let's look at the two cards at the bottom. In the desktop app, Copilot comes with its own built-in tools, so it can read and edit files, run shell commands, and use git on my Mac, in the folder I picked. Wren starts the runtime in [`"empty"` mode](https://github.com/kirupa/wren/blob/bc2ed581eff9bef3547e151d9b70d19576d73376/lib/copilot.ts#L34), which the SDK describes as its mode for servers. In this mode, Copilot has no built-in tools at all. It can think, but it can't touch anything until we hand it some tools.
+
+So, we hand it ours. Wren [turns each of its own tools into a Copilot tool](https://github.com/kirupa/wren/blob/bc2ed581eff9bef3547e151d9b70d19576d73376/lib/copilot.ts#L89), like `read_file`, `edit_file`, and `run_command`, and each one [runs as a command inside our sandbox](https://github.com/kirupa/wren/blob/bc2ed581eff9bef3547e151d9b70d19576d73376/workflows/steps.ts#L197). When the model asks to edit a file, the runtime calls Wren's code, and Wren makes that edit on the sandbox's copy of Klear. Any tool that isn't on our list gets [refused](https://github.com/kirupa/wren/blob/bc2ed581eff9bef3547e151d9b70d19576d73376/lib/copilot.ts#L119).
+
+This is why we don't need to install a full coding agent in the cloud. The SDK gives us all of the parts that make an agent work:
+
+- The back-and-forth between the model and the tools, which keeps going until the job is done.
+- Models from Anthropic, OpenAI, and Microsoft, all paid for by my Copilot subscription, with no API keys to manage.
+- A way to [ask for an answer in a fixed JSON shape](https://github.com/kirupa/wren/blob/bc2ed581eff9bef3547e151d9b70d19576d73376/lib/copilot.ts#L161), which the Triager and the Reviewer both use.
+- A [token report after every model call](https://github.com/kirupa/wren/blob/bc2ed581eff9bef3547e151d9b70d19576d73376/lib/copilot.ts#L138), which is how Live knows what each fix used, and a way to [stop a session](https://github.com/kirupa/wren/blob/bc2ed581eff9bef3547e151d9b70d19576d73376/lib/copilot.ts#L148) once an agent uses up its model calls (40 for the Implementer).
+
+Wren supplies the rest: the tools that work inside a sandbox, and the rules for what each agent is allowed to do.
+
+There is one tradeoff with doing it this way. Our tools are a lot simpler than the ones built into Copilot. For example, our [`edit_file`](https://github.com/kirupa/wren/blob/bc2ed581eff9bef3547e151d9b70d19576d73376/workflows/steps.ts#L176) replaces one exact piece of text, and that text has to show up exactly once in the file. If the model gets it slightly wrong, the edit fails, and the model has to read the file and try again. In return, every tool call shows up in Live, and our agents can never reach anything outside of their sandbox.
+
 ## Step 5: The Ship Rules Decide
 
 At this point, Wren has a finished, reviewed change. The last question we are going to answer is whether it can go live without me, and this checklist decides that:
